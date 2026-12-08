@@ -44,3 +44,6 @@ Earlier entries are the record of decisions; later runs should not redo or rever
   - /blog/signs-your-systems-need-an-integration
 - Added to tools/pages.json (type article, priority 0.7) and to the top of /blog; sitemap now 24 URLs.
 - Not done yet: service pages do not link to the new posts.
+
+## 2026-12-08 (follow-up 2, requested by PJ)
+- PJ asked for all blog dates to be today. All 7 posts now show Published December 8, 2026 (byline, blog index, JSON-LD datePublished/dateModified). The .NET "Updated" line was removed as redundant. In-text "as of" dates on prices and sources were left unchanged. Do not re-date posts again without PJ asking.
