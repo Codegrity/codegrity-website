@@ -123,7 +123,9 @@
       .price .tag { position: absolute; top: -14px; left: 1.4rem; background: var(--volt); color: #fff; font-weight: 700; font-size: .85rem; padding: .25rem .7rem; border-radius: 999px; }
       .price .now { font-size: 2.6rem; font-weight: 700; letter-spacing: -.03em; color: var(--brand); line-height: 1.05; }
       .price .now small { font-size: 1.05rem; font-weight: 600; color: #3a3f4a; letter-spacing: 0; }
-      .price .zero { font-weight: 700; color: var(--volt); margin-bottom: .2rem; }
+      .was-row { display: flex; justify-content: space-between; gap: 1rem; color: #8b919c; font-size: .98rem; padding: .15rem 0; }
+      .was-row s { color: #8b919c; }
+      .price .zero { margin-top: .8rem;  font-weight: 700; color: var(--volt); margin-bottom: .2rem; }
       .price ul { list-style: none; padding: 0; margin: 1.2rem 0 0; display: grid; gap: .55rem; }
       .price li { display: flex; gap: .55rem; align-items: flex-start; }
       .price li ion-icon { color: var(--volt); flex: none; margin-top: .2rem; font-size: 1.1rem; }
@@ -289,11 +291,11 @@
 
       <section class="deal" id="deal">
         <div class="wrap">
-          <h2>Built for a busy owner.</h2>
+          <h2>Luke sent you, so you get our best deal.</h2>
           <div class="deal-grid">
             <div class="note">
               <p>Cleo, your son got you on Google, and that's a great start. We'll take it the rest of the way and keep it running, so neither of you has to fight with it.</p>
-              <p>Codegrity supports small local businesses. You keep doing great tile work. We'll make sure people see it.</p>
+              <p>Luke and I go way back, and Codegrity supports small local businesses. So I'm skipping the build fee and including the bathroom designer at no extra cost. You keep doing great tile work. We'll make sure people see it.</p>
               <p>&mdash; PJ</p>
               <div class="cta-row">
                 <a class="btn-b fill" href="sms:+19728387422"><ion-icon name="chatbubble-outline"></ion-icon>Text PJ</a>
@@ -301,18 +303,21 @@
               </div>
             </div>
             <div class="price">
-              <span class="tag">Small business plan</span>
-              <div class="zero">$0 down</div>
+              <span class="tag">Referred by Luke</span>
+              <div class="was-row"><span>Our usual price</span><span><s>$750 build + $149/month</s></span></div>
+              <div class="was-row"><span>Bathroom designer</span><span><s>Add-on</s></span></div>
+              <div class="zero">Your price: $0 down</div>
               <div class="now">$129 <small>per month, 12-month plan</small></div>
               <ul>
+                <li><ion-icon name="checkmark-circle"></ion-icon><span><b>Bathroom designer included:</b> customers upload a photo, pick finishes and see their new bathroom</span></li>
                 <li><ion-icon name="checkmark-circle"></ion-icon><span>Up to 5 pages on picazotileandstone.com</span></li>
                 <li><ion-icon name="checkmark-circle"></ion-icon><span>Bathroom gallery, free-estimate form and one-tap calling</span></li>
                 <li><ion-icon name="checkmark-circle"></ion-icon><span>Your Instagram and Google reviews built in</span></li>
                 <li><ion-icon name="checkmark-circle"></ion-icon><span>Hosting, security, backups and monitoring</span></li>
                 <li><ion-icon name="checkmark-circle"></ion-icon><span>Monthly updates: new photos, new projects</span></li>
-                <li><ion-icon name="checkmark-circle"></ion-icon><span>A short monthly report: visits, calls and requests</span></li>
+                <li><ion-icon name="checkmark-circle"></ion-icon><span>A short monthly report: visits, calls and designer requests</span></li>
               </ul>
-              <div class="addon"><b>Bathroom designer:</b> optional add-on. We'll price it with you once we pick the finishes it offers.</div>
+              <div class="addon"><b>You save $750 upfront</b>, plus $20 every month, with the designer thrown in.</div>
             </div>
           </div>
         </div>
