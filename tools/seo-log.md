@@ -47,3 +47,8 @@ Earlier entries are the record of decisions; later runs should not redo or rever
 
 ## 2026-12-08 (follow-up 2, requested by PJ)
 - PJ asked for all blog dates to be today. All 7 posts now show Published December 8, 2026 (byline, blog index, JSON-LD datePublished/dateModified). The .NET "Updated" line was removed as redundant. In-text "as of" dates on prices and sources were left unchanged. Do not re-date posts again without PJ asking.
+
+## 2026-12-08 (follow-up 3, PJ correction)
+- PJ meant NOT bunched up: dates should look like roughly a post a week. Replaces follow-up 2.
+- Dates now: cheap development Feb 17 (original, modified Oct 19); taking over Oct 20; AI cost Oct 27; .NET Nov 3 (updated Dec 8); fractional CTO Nov 17; production bugs Nov 24; integrations Dec 8. Blog index sorted newest first.
+- Future posts: date them about a week after the latest post, and keep the index newest first. Do not re-date existing posts without PJ asking.
