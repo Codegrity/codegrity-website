@@ -19,7 +19,7 @@ Earlier entries are the record of decisions; later runs should not redo or rever
 - No oversized images (largest are OG images at ~175 to 220 KB).
 - Issues found: title and description lengths outside targets (below), and horizontal scroll at 390 px on the .NET checklist post.
 
-### Changed (commit: see next line)
+### Changed (commit 191aa38, Vercel deploy: success)
 1. work/dailyprimestore title 78 -> 59 chars: "Case Study: DailyPrimeStore AI Content Pipeline | Codegrity".
 2. ai-opportunity-audit title 74 -> 61: "AI Opportunity Audit for Small Businesses, $1,500 | Codegrity" (price and audience kept).
 3. blog/dotnet-framework-migration-checklist title 73 -> 57: ".NET Framework and .NET 8 Migration Checklist | Codegrity".
