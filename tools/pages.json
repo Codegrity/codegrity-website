@@ -284,10 +284,46 @@
       "type": "article",
       "priority": "0.7"
     },
+    "blog/do-you-need-a-fractional-cto.html": {
+      "path": "/blog/do-you-need-a-fractional-cto",
+      "title": "Do You Need a Fractional CTO? How to Tell | Codegrity",
+      "description": "Five signs your company needs a part-time senior technical lead, what a fractional CTO actually does each month, what to ask before hiring one, and what it costs.",
+      "crumb": "Do You Need a Fractional CTO?",
+      "parentCrumb": {
+        "name": "Blog",
+        "path": "/blog"
+      },
+      "type": "article",
+      "priority": "0.7"
+    },
+    "blog/why-production-bugs-keep-coming-back.html": {
+      "path": "/blog/why-production-bugs-keep-coming-back",
+      "title": "Why a Production Bug Keeps Coming Back | Codegrity",
+      "description": "Why hard production bugs get \"fixed\" more than once, where they hide in background jobs, payments, integrations and deploys, and a process that makes a fix stick.",
+      "crumb": "Why a Production Bug Keeps Coming Back",
+      "parentCrumb": {
+        "name": "Blog",
+        "path": "/blog"
+      },
+      "type": "article",
+      "priority": "0.7"
+    },
+    "blog/signs-your-systems-need-an-integration.html": {
+      "path": "/blog/signs-your-systems-need-an-integration",
+      "title": "Signs Your Business Systems Need an Integration | Codegrity",
+      "description": "Five signs your CRM, payments, store and accounting need connecting, where to start, and the retries, logs and alerts that keep an integration from failing quietly.",
+      "crumb": "Signs Your Systems Need an Integration",
+      "parentCrumb": {
+        "name": "Blog",
+        "path": "/blog"
+      },
+      "type": "article",
+      "priority": "0.7"
+    },
     "blog/dotnet-framework-migration-checklist.html": {
       "path": "/blog/dotnet-framework-migration-checklist",
       "title": ".NET Framework and .NET 8 Migration Checklist | Codegrity",
-      "description": ".NET 8 and .NET 9 reach end of support on November 10, 2026. A practical checklist for moving from .NET Framework or .NET 8 to .NET 10 in stages.",
+      "description": ".NET 8 and .NET 9 reached end of support on November 10, 2026. A practical checklist for moving from .NET Framework or .NET 8 to .NET 10 in stages.",
       "crumb": ".NET Migration Checklist",
       "parentCrumb": {
         "name": "Blog",

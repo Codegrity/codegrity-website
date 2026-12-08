@@ -34,3 +34,13 @@ Earlier entries are the record of decisions; later runs should not redo or rever
 
 ### Flagged for PJ (content, not changed)
 - The .NET checklist post says .NET 8 and 9 "reach end of support on November 10, 2026"; that date has passed, so the wording is now out of date.
+
+## 2026-12-08 (follow-up, approved by PJ in the session)
+- PJ approved: update the .NET post for the passed deadline, and add 2 to 3 blog posts on topics the service pages already cover.
+- blog/dotnet-framework-migration-checklist: wording now past tense ("reached end of support on November 10, 2026"), table row "Ended", byline and JSON-LD dateModified set to 2026-12-08. Description updated in pages.json and on the blog index card.
+- New posts (written only from claims on /fractional-cto, /project-rescue and /integrations; no new facts, clients or results):
+  - /blog/do-you-need-a-fractional-cto
+  - /blog/why-production-bugs-keep-coming-back
+  - /blog/signs-your-systems-need-an-integration
+- Added to tools/pages.json (type article, priority 0.7) and to the top of /blog; sitemap now 24 URLs.
+- Not done yet: service pages do not link to the new posts.

@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- seo:start -->
     <title>.NET Framework and .NET 8 Migration Checklist | Codegrity</title>
-    <meta name="description" content=".NET 8 and .NET 9 reach end of support on November 10, 2026. A practical checklist for moving from .NET Framework or .NET 8 to .NET 10 in stages." />
+    <meta name="description" content=".NET 8 and .NET 9 reached end of support on November 10, 2026. A practical checklist for moving from .NET Framework or .NET 8 to .NET 10 in stages." />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://www.codegrity.com/blog/dotnet-framework-migration-checklist" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Codegrity" />
     <meta property="og:title" content=".NET Framework and .NET 8 Migration Checklist | Codegrity" />
-    <meta property="og:description" content=".NET 8 and .NET 9 reach end of support on November 10, 2026. A practical checklist for moving from .NET Framework or .NET 8 to .NET 10 in stages." />
+    <meta property="og:description" content=".NET 8 and .NET 9 reached end of support on November 10, 2026. A practical checklist for moving from .NET Framework or .NET 8 to .NET 10 in stages." />
     <meta property="og:url" content="https://www.codegrity.com/blog/dotnet-framework-migration-checklist" />
     <meta property="og:image" content="https://www.codegrity.com/images/og-default.png" />
     <meta property="og:image:width" content="1200" />
@@ -20,7 +20,7 @@
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content=".NET Framework and .NET 8 Migration Checklist | Codegrity" />
-    <meta name="twitter:description" content=".NET 8 and .NET 9 reach end of support on November 10, 2026. A practical checklist for moving from .NET Framework or .NET 8 to .NET 10 in stages." />
+    <meta name="twitter:description" content=".NET 8 and .NET 9 reached end of support on November 10, 2026. A practical checklist for moving from .NET Framework or .NET 8 to .NET 10 in stages." />
     <meta name="twitter:image" content="https://www.codegrity.com/images/og-default.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
@@ -48,9 +48,9 @@
         "@context": "https://schema.org",
         "@type": "BlogPosting",
         "headline": "Moving Off .NET Framework (and .NET 8): A Migration Checklist for Small Teams",
-        "description": ".NET 8 and .NET 9 reach end of support on November 10, 2026. A practical checklist for small teams moving from .NET Framework or .NET 8 to .NET 10, in stages.",
+        "description": ".NET 8 and .NET 9 reached end of support on November 10, 2026. A practical checklist for small teams moving from .NET Framework or .NET 8 to .NET 10, in stages.",
         "datePublished": "2026-10-19",
-        "dateModified": "2026-10-19",
+        "dateModified": "2026-12-08",
         "author": { "@type": "Person", "@id": "https://www.codegrity.com/about#pj-sojdei", "name": "PJ Sojdei", "url": "https://www.codegrity.com/about" },
         "publisher": { "@id": "https://www.codegrity.com/#org" },
         "mainEntityOfPage": "https://www.codegrity.com/blog/dotnet-framework-migration-checklist",
@@ -192,8 +192,8 @@
         <div class="wrap narrow">
           <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog">Blog</a> / .NET Migration Checklist</nav>
           <h1 style="max-width: 22ch">Moving Off .NET Framework (and .NET 8): A Migration Checklist for Small Teams</h1>
-          <p class="lede">.NET 8 and .NET 9 reach end of support on November 10, 2026. If your business runs on .NET, here is how to tell where you stand and how to move forward in stages, without stopping the business.</p>
-          <p class="byline">By <a href="/about" rel="author">PJ Sojdei</a>, founder of Codegrity. Published <time datetime="2026-10-19">October 19, 2026</time>. 8 minute read.</p>
+          <p class="lede">.NET 8 and .NET 9 reached end of support on November 10, 2026, and no longer get security patches. If your business runs on .NET, here is how to tell where you stand and how to move forward in stages, without stopping the business.</p>
+          <p class="byline">By <a href="/about" rel="author">PJ Sojdei</a>, founder of Codegrity. Published <time datetime="2026-10-19">October 19, 2026</time>. Updated <time datetime="2026-12-08">December 8, 2026</time>. 8 minute read.</p>
         </div>
       </section>
 
@@ -205,17 +205,17 @@
             <table>
               <thead><tr><th scope="col">What you run</th><th scope="col">Support status</th></tr></thead>
               <tbody>
-                <tr><td>.NET 8 or .NET 9</td><td>Ends November 10, 2026</td></tr>
+                <tr><td>.NET 8 or .NET 9</td><td>Ended November 10, 2026</td></tr>
                 <tr><td>.NET 10 (LTS)</td><td>Supported to November 2028</td></tr>
                 <tr><td>.NET Framework 4.8 or 4.8.1</td><td>Supported with Windows</td></tr>
                 <tr><td>.NET Framework 4.6.1 or older</td><td>Out of support since 2022 or earlier</td></tr>
               </tbody>
             </table>
             <p>
-              Microsoft announced that .NET 8 (a long-term support release) and .NET 9 (a standard-term release) both end
+              Microsoft announced that .NET 8 (a long-term support release) and .NET 9 (a standard-term release) both ended
               support on November 10, 2026, and recommends moving to .NET 10, which is supported until November 2028
               (<a href="https://devblogs.microsoft.com/dotnet/dotnet-8-9-end-of-support/" rel="noopener">.NET Blog, June 2026</a>).
-              After that date there are no more security patches.
+              Since that date they get no more security patches.
             </p>
             <p>
               .NET Framework is different. Versions 4.8 and 4.8.1 are treated as part of Windows and stay supported as long as
