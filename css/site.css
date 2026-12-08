@@ -1128,6 +1128,7 @@ strong {
   border: 1px solid var(--line);
   border-radius: 5px;
   padding: 0.1em 0.35em;
+  overflow-wrap: anywhere;
 }
 
 /* ---------- Booking calendar ---------- */
