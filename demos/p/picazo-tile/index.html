@@ -51,6 +51,21 @@
       .shot ion-icon { display: block; margin: 0 auto .35rem; font-size: 1.6rem; color: var(--volt); }
       .shot.big { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
 
+      .hero-photo.has-img { padding: 0; overflow: hidden; }
+      .hero-photo.has-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .tabs button { font: 600 .9rem var(--font); padding: .45rem .9rem; border-radius: 999px; border: 1.5px solid #cdd6e6; color: #3a3f4a; background: #fff; cursor: pointer; }
+      .tabs button.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+      .shot.photo { margin: 0; padding: 0; border: 0; background: #e9eef6; overflow: hidden; }
+      .shot.photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
+      .shot.photo:hover img { transform: scale(1.03); }
+      .shot.photo[hidden] { display: none; }
+      .ba-list { display: grid; gap: 1.2rem; }
+      .ba { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+      .ba figure { margin: 0; position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 5; background: #e9eef6; }
+      .ba img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .ba figcaption { position: absolute; top: .7rem; left: .7rem; background: rgba(7,22,52,.85); color: #fff; font-weight: 700; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; padding: .3rem .65rem; border-radius: 999px; }
+      .ba figcaption.after { background: var(--volt); }
+
       /* visualizer */
       .viz { background: linear-gradient(160deg, #071634, #0d2350); color: #fff; border-top: 0; position: relative; overflow: hidden; }
       .viz::before { content: ""; position: absolute; inset: auto -10% -40% 40%; height: 120%; background: radial-gradient(closest-side, rgba(31,123,255,.32), transparent); pointer-events: none; }
@@ -144,7 +159,7 @@
         .steps3, .reasons { grid-template-columns: 1fr; }
         .price .now small { display: block; margin-top: .3rem; }
       }
-      @media (max-width: 560px) { .site-logo img { height: 60px; } .nav-call { display: inline-flex; margin-left: auto; padding: .6rem .9rem; } .gallery .shot:last-child { display: none; } .lead-in { grid-template-columns: 1fr; } .cta-row .btn-b { width: 100%; justify-content: center; } }
+      @media (max-width: 560px) { .site-logo img { height: 60px; } .nav-call { display: inline-flex; margin-left: auto; padding: .6rem .9rem; } .lead-in { grid-template-columns: 1fr; } .cta-row .btn-b { width: 100%; justify-content: center; } }
     </style>
   </head>
   <body>
@@ -159,7 +174,7 @@
       <section class="intro">
         <div class="wrap">
           <h1>Cleo, here's what your website could look like.</h1>
-          <p>Your logo, your colors and that electric blue from the PTS mark. The gray boxes are where your bathroom photos go. Send them over and they drop right in.</p>
+          <p>Your logo, your colors and that electric blue from the PTS mark. That's your own work in there now: your bathrooms, your before-and-afters and your kitchens.</p>
         </div>
       </section>
 
@@ -169,7 +184,7 @@
           <div class="site">
             <div class="site-nav">
               <span class="site-logo"><img src="/demos/p/picazo-tile/logo.png" alt="Picazo Tile &amp; Stone Remodeling" width="441" height="368" /></span>
-              <div class="site-links"><span>Bathrooms</span><span>Our Work</span><span>Design My Bathroom</span><span>Service Area</span></div>
+              <div class="site-links"><span>Our Work</span><span>Before &amp; After</span><span>Design My Bathroom</span><span>Service Area</span></div>
               <span class="site-phone"><ion-icon name="call"></ion-icon>(817) 317-1913</span>
               <span class="site-btn">Free estimate</span>
               <span class="site-btn nav-call"><ion-icon name="call"></ion-icon>Call</span>
@@ -179,7 +194,7 @@
               <div>
                 <span class="eyebrow"><ion-icon name="flash"></ion-icon>Tile &amp; stone bathroom remodels</span>
                 <h2>Bathrooms you'll <em>love walking into.</em></h2>
-                <p class="sub">Custom showers, tub surrounds and tile floors, built by Cleo Picazo and his crew. Owner-run, with free estimates.</p>
+                <p class="sub">Custom showers, tile floors and full bathroom remodels, plus kitchen backsplashes. Built by Cleo Picazo and his crew. Owner-run, with free estimates.</p>
                 <div class="site-ctas"><span class="site-btn"><ion-icon name="call"></ion-icon>Call (817) 317-1913</span><span class="site-btn ghost">Get a free estimate</span></div>
                 <div class="hero-chips">
                   <span><ion-icon name="person-outline"></ion-icon>Owner-run</span>
@@ -187,20 +202,32 @@
                   <span><ion-icon name="sparkles-outline"></ion-icon>Design your bathroom online</span>
                 </div>
               </div>
-              <div class="hero-photo"><div><ion-icon name="image-outline"></ion-icon><b>Your best bathroom</b>Your favorite finished shower goes here, full size.</div></div>
+              <div class="hero-photo has-img"><img src="/demos/p/picazo-tile/img/hero-marble-shower.jpg" alt="Marble-look tile shower with frameless glass and a freestanding tub" width="1600" height="1067" /></div>
+            </div>
+
+            <div class="block" id="work">
+              <h3>Our work</h3>
+              <p class="lead">Real projects by Cleo and his crew. Tap a category to find work like yours.</p>
+              <div class="tabs" id="tabs"><button type="button" class="on" data-f="all">All</button><button type="button" data-f="bath">Bathrooms</button><button type="button" data-f="shower">Showers</button><button type="button" data-f="kitchen">Kitchens</button></div>
+              <div class="gallery">
+                <figure class="shot photo big" data-cat="bath shower"><img src="/demos/p/picazo-tile/img/gold-bath-after.jpg" alt="Full bathroom remodel with freestanding tub and glass shower" width="1600" height="1200" loading="lazy" /></figure>
+                <figure class="shot photo " data-cat="shower"><img src="/demos/p/picazo-tile/img/onyx-shower.jpg" alt="Blue onyx-look tile shower with hex floor and brass fixtures" width="1200" height="1600" loading="lazy" /></figure>
+                <figure class="shot photo " data-cat="bath"><img src="/demos/p/picazo-tile/img/black-hex-bath.jpg" alt="Black hex tile floor with freestanding tub and wood vanities" width="1200" height="1600" loading="lazy" /></figure>
+                <figure class="shot photo " data-cat="bath"><img src="/demos/p/picazo-tile/img/white-vanity.jpg" alt="White double vanity with black hardware and marble-look floor" width="1600" height="1067" loading="lazy" /></figure>
+                <figure class="shot photo " data-cat="bath shower"><img src="/demos/p/picazo-tile/img/rustic-after.jpg" alt="Stone shower with arched entry and freestanding tub" width="1600" height="1200" loading="lazy" /></figure>
+                <figure class="shot photo " data-cat="bath"><img src="/demos/p/picazo-tile/img/double-vanity.jpg" alt="Double vanity with vessel sinks on travertine floor" width="1200" height="1600" loading="lazy" /></figure>
+                <figure class="shot photo " data-cat="kitchen"><img src="/demos/p/picazo-tile/img/kitchen.jpg" alt="Kitchen with tile backsplash and navy island" width="1600" height="1200" loading="lazy" /></figure>
+                <figure class="shot photo " data-cat="kitchen"><img src="/demos/p/picazo-tile/img/backsplash.jpg" alt="Marble-look linear tile backsplash" width="1600" height="1200" loading="lazy" /></figure>
+                <figure class="shot photo " data-cat="bath"><img src="/demos/p/picazo-tile/img/rustic-vanity.jpg" alt="Rustic vanity with lit mirrors and stone floor" width="1600" height="1200" loading="lazy" /></figure>
+              </div>
             </div>
 
             <div class="block">
-              <h3>Our bathrooms</h3>
-              <p class="lead">Your finished work, sorted so homeowners can find a bathroom like theirs.</p>
-              <div class="tabs"><span class="on">All</span><span>Showers</span><span>Full remodels</span><span>Tub surrounds</span><span>Floors</span></div>
-              <div class="gallery">
-                <div class="shot big"><span><ion-icon name="image-outline"></ion-icon>Your best project</span></div>
-                <div class="shot"><span><ion-icon name="image-outline"></ion-icon>Shower photo</span></div>
-                <div class="shot"><span><ion-icon name="image-outline"></ion-icon>Before and after</span></div>
-                <div class="shot"><span><ion-icon name="image-outline"></ion-icon>Tile detail</span></div>
-                <div class="shot"><span><ion-icon name="image-outline"></ion-icon>Full remodel</span></div>
-                <div class="shot"><span><ion-icon name="image-outline"></ion-icon>Floor photo</span></div>
+              <h3>Before and after</h3>
+              <p class="lead">Same rooms, start to finish.</p>
+              <div class="ba-list">
+                <div class="ba"><figure><img src="/demos/p/picazo-tile/img/gold-bath-before.jpg" alt="Bathroom before: teal walls, carpet and a dated corner tub" width="1200" height="1600" loading="lazy" /><figcaption>Before</figcaption></figure><figure><img src="/demos/p/picazo-tile/img/gold-bath-after-2.jpg" alt="Same bathroom after: marble-look tile floor, freestanding tub and glass shower" width="1200" height="1600" loading="lazy" /><figcaption class="after">After</figcaption></figure></div>
+                <div class="ba"><figure><img src="/demos/p/picazo-tile/img/rustic-before.jpg" alt="Bathroom before: built-in tub and open travertine shower" width="1200" height="1600" loading="lazy" /><figcaption>Before</figcaption></figure><figure><img src="/demos/p/picazo-tile/img/rustic-after.jpg" alt="Same bathroom after: freestanding tub alcove and arched stone shower" width="1600" height="1200" loading="lazy" /><figcaption class="after">After</figcaption></figure></div>
               </div>
             </div>
 
@@ -281,7 +308,7 @@
           <h2>Why this brings you more bathroom jobs.</h2>
           <p>People are already finding you on Google. This is what they should land on: proof of your work, and an easy way to call.</p>
           <div class="reasons">
-            <div class="reason"><ion-icon name="images-outline"></ion-icon><h3>Your photos do the selling</h3><p>Before hiring, homeowners look for work like theirs. A gallery sorted by showers, full remodels and floors answers "has he done this before?" in seconds.</p></div>
+            <div class="reason"><ion-icon name="images-outline"></ion-icon><h3>Your photos do the selling</h3><p>Before hiring, homeowners look for work like theirs. A gallery sorted by bathrooms, showers and kitchens, plus real before-and-afters, answers "has he done this before?" in seconds.</p></div>
             <div class="reason"><ion-icon name="call-outline"></ion-icon><h3>One tap to call</h3><p>For home services, the phone number is the top-performing button, so yours sits at the top of every page.</p><small>Source: CallRail, 2026 home services statistics</small></div>
             <div class="reason"><ion-icon name="moon-outline"></ion-icon><h3>Catch leads after hours</h3><p>A big share of online bookings come in after hours, while you're off the job site. The estimate form and the bathroom designer collect them for you.</p><small>Source: Jobber, via CallRail 2026</small></div>
             <div class="reason"><ion-icon name="sparkles-outline"></ion-icon><h3>Stand out from every other tile guy</h3><p>Big remodel companies offer "see your new bathroom" tools. A local owner-run shop with one is rare, and every customer who tries it leaves their name, number and a photo of the job.</p></div>
@@ -326,6 +353,16 @@
     <footer class="foot"><div class="wrap"><span>Preview prepared for Picazo Tile &amp; Stone Remodeling by Codegrity LLC. Not a live website.</span><a href="https://www.codegrity.com/">codegrity.com</a></div></footer>
     <script>
       (function () {
+        var tabs = document.getElementById("tabs");
+        tabs.addEventListener("click", function (e) {
+          var t = e.target.closest("button"); if (!t) return;
+          tabs.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b === t); });
+          var f = t.getAttribute("data-f");
+          document.querySelectorAll(".shot.photo").forEach(function (el) {
+            var show = f === "all" || el.getAttribute("data-cat").split(" ").indexOf(f) > -1;
+            el.hidden = !show; el.classList.toggle("big", show && f === "all" && el === el.parentNode.firstElementChild);
+          });
+        });
         var file = document.getElementById("file"), drop = document.getElementById("drop"), txt = document.getElementById("dropTxt"), result = document.getElementById("result"), go = document.getElementById("go"), hasPhoto = false;
         file.addEventListener("change", function () {
           var f = file.files && file.files[0];
