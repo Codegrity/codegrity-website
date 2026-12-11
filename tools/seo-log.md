@@ -68,7 +68,7 @@ Earlier entries are the record of decisions; later runs should not redo or rever
 - Passed: one H1 each, no heading skips, canonicals correct, OG image, alt text, width/height on images, internal links resolve, JSON-LD parses, viewport, no duplicate titles/descriptions, sitemap 24 URLs with no noindex pages, robots.txt blocks noindex areas. New Picazo preview lives under /demos (blocked, not in sitemap).
 - Only issues: title/description lengths from the deferred list.
 
-### Changed (commit SHA_PLACEHOLDER)
+### Changed (commit 8cd8182)
 1. blog/index title 16 -> 56: "Blog: Software, Modernization and Automation | Codegrity" (as proposed last run).
 2. contact title 36 -> 53: "Book a Call with an Engineer | Codegrity, McKinney TX" (matches H1).
 3. ai-automation title 67 -> 61: "Small Business AI Automation in Dallas-Fort Worth | Codegrity" (same keywords, reordered).
