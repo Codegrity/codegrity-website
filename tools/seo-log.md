@@ -52,3 +52,33 @@ Earlier entries are the record of decisions; later runs should not redo or rever
 - PJ meant NOT bunched up: dates should look like roughly a post a week. Replaces follow-up 2.
 - Dates now: cheap development Feb 17 (original, modified Oct 19); taking over Oct 20; AI cost Oct 27; .NET Nov 3 (updated Dec 8); fractional CTO Nov 17; production bugs Nov 24; integrations Dec 8. Blog index sorted newest first.
 - Future posts: date them about a week after the latest post, and keep the index newest first. Do not re-date existing posts without PJ asking.
+
+## 2026-12-11 (scheduled run)
+
+### Scores
+- PageSpeed Insights API: unreachable again (WebFetch permission not granted for googleapis.com in an unattended run). Still no official baseline.
+- Substitute: local Lighthouse 12, mobile, external fonts/icons/gtag blocked (same method as 2026-12-08).
+  - / : perf 100 (was 99), a11y 100, best practices 96, SEO 100
+  - /local : perf 99 (was 100, noise), a11y 100, best practices 96, SEO 100
+  - /checkup : perf 100, a11y 100, best practices 96, SEO 100
+  - /services : perf 100, a11y 100, best practices 96, SEO 100
+- Remaining Lighthouse flags (console errors, render-blocking, cache TTL) come from the blocked external requests in this sandbox, not site code.
+
+### Audit (24 indexable pages + 404)
+- Passed: one H1 each, no heading skips, canonicals correct, OG image, alt text, width/height on images, internal links resolve, JSON-LD parses, viewport, no duplicate titles/descriptions, sitemap 24 URLs with no noindex pages, robots.txt blocks noindex areas. New Picazo preview lives under /demos (blocked, not in sitemap).
+- Only issues: title/description lengths from the deferred list.
+
+### Changed (commit SHA_PLACEHOLDER)
+1. blog/index title 16 -> 56: "Blog: Software, Modernization and Automation | Codegrity" (as proposed last run).
+2. contact title 36 -> 53: "Book a Call with an Engineer | Codegrity, McKinney TX" (matches H1).
+3. ai-automation title 67 -> 61: "Small Business AI Automation in Dallas-Fort Worth | Codegrity" (same keywords, reordered).
+4. about description 179 -> 146: dropped "with trusted developers on call" (still stated on the page).
+5. project-rescue description 178 -> 160: dropped "for US businesses".
+- sitemap lastmod for these 5 pages moved to 2026-12-11 by the build.
+
+### Deferred (next runs, in this order)
+- checkup title 68: no shorter wording found that keeps "Free Business Checkup" plus all three items; consider "Free Business Checkup: Email, Website, Google Listing | Codegrity" (65) or accept as is.
+- Titles: local (63), work (63), services (62) slightly long; leave unless a clean shortening appears.
+- Descriptions over ~165: services (175), checkup (170), ai-opportunity-audit (170), work/dailyprimestore (170), fractional-cto (168), integrations (167), how-we-use-ai (167), legacy-modernization (166), blog/taking-over (166).
+- Service pages still do not link to the three new blog posts (content change, flagged to PJ).
+- Retry PageSpeed API.

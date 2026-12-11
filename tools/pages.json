@@ -170,7 +170,7 @@
     "project-rescue.html": {
       "path": "/project-rescue",
       "title": "Software Project Rescue and Takeover | Codegrity",
-      "description": "Your developer left or the agency moved on? We take over software projects for US businesses, secure your accounts, review the code in plain English and fix hard production bugs.",
+      "description": "Your developer left or the agency moved on? We take over software projects, secure your accounts, review the code in plain English and fix hard production bugs.",
       "crumb": "Project Rescue",
       "parentCrumb": {
         "name": "Services",
@@ -191,7 +191,7 @@
     },
     "ai-automation.html": {
       "path": "/ai-automation",
-      "title": "AI Automation for Small Businesses in Dallas-Fort Worth | Codegrity",
+      "title": "Small Business AI Automation in Dallas-Fort Worth | Codegrity",
       "description": "AI automation that runs in production: workflow automation, AI agents and integrations for small and mid-sized businesses, built by senior engineers in McKinney, TX.",
       "crumb": "AI Automation",
       "priority": "0.9"
@@ -238,7 +238,7 @@
     "about.html": {
       "path": "/about",
       "title": "About Codegrity | PJ Sojdei and Team, McKinney TX",
-      "description": "Codegrity LLC is a senior-engineer-led software company in McKinney, Texas, founded in 2023 by PJ Sojdei, with trusted developers on call. You talk to the engineer doing the work.",
+      "description": "Codegrity LLC is a senior-engineer-led software company in McKinney, Texas, founded in 2023 by PJ Sojdei. You talk to the engineer doing the work.",
       "crumb": "About"
     },
     "how-we-use-ai.html": {
@@ -250,13 +250,13 @@
     },
     "contact.html": {
       "path": "/contact",
-      "title": "Book a Call | Codegrity, McKinney TX",
+      "title": "Book a Call with an Engineer | Codegrity, McKinney TX",
       "description": "Tell us what you need built, fixed, connected or automated. A senior engineer replies within one business day. Email psojdei@codegrity.com or call (972) 838-7422.",
       "crumb": "Contact"
     },
     "blog/index.html": {
       "path": "/blog",
-      "title": "Blog | Codegrity",
+      "title": "Blog: Software, Modernization and Automation | Codegrity",
       "description": "Practical writing on software development, modernization and automation for small and mid-sized businesses, from the Codegrity team in McKinney, Texas.",
       "crumb": "Blog"
     },
