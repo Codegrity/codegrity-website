@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eaglepoint Roofing search report | Codegrity</title>
+    <meta name="description" content="How Eaglepoint Roofing shows up on Google and AI search, and a prioritized plan to win more roofing calls in Prosper, Frisco and Collin County." />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap" />
+    <link rel="stylesheet" href="/demos/p/preview.css" />
+    <style>
+      :root { --ok: #0f9d58; --ok-soft: #e7f6ee; --bad: #d93025; --bad-soft: #fdecea; --warn: #b26a00; --warn-soft: #fff4e0; --blue: #2563eb; --blue-soft: #eaf1ff; }
+      .wrap.narrow { max-width: 1040px; }
+      section.blk { padding: clamp(2.2rem, 5vw, 3.6rem) 0; }
+      section.blk + section.blk { border-top: 1px solid var(--cg-line); }
+      .kicker { display: inline-flex; align-items: center; gap: .45rem; font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--blue); margin-bottom: .7rem; }
+      h2.sec { font-size: clamp(1.6rem, 3.2vw, 2.3rem); font-weight: 700; margin-bottom: .6rem; }
+      p.sub { color: var(--cg-muted); max-width: 64ch; font-size: 1.05rem; }
+
+      /* score */
+      .score { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2rem; align-items: center; background: #fff; border: 1px solid var(--cg-line); border-radius: 22px; padding: clamp(1.4rem, 3vw, 2.2rem); box-shadow: 0 20px 50px -35px rgba(15,17,21,.4); }
+      .ring { --p: 33; width: 168px; height: 168px; border-radius: 50%; background: conic-gradient(var(--blue) calc(var(--p) * 1%), #e8ecf3 0); display: grid; place-items: center; }
+      .ring > div { width: 128px; height: 128px; border-radius: 50%; background: #fff; display: grid; place-items: center; text-align: center; }
+      .ring b { display: block; font-size: 2.4rem; letter-spacing: -.03em; line-height: 1; color: var(--cg-ink); }
+      .ring small { color: var(--cg-muted); font-size: .85rem; }
+      .score h3 { font-size: 1.35rem; margin-bottom: .5rem; }
+      .score p { color: #3a3f4a; margin: 0 0 .9rem; }
+      .pills { display: flex; flex-wrap: wrap; gap: .45rem; }
+      .pill { display: inline-flex; align-items: center; gap: .35rem; font-size: .86rem; font-weight: 600; padding: .35rem .7rem; border-radius: 999px; }
+      .pill.ok { background: var(--ok-soft); color: var(--ok); }
+      .pill.bad { background: var(--bad-soft); color: var(--bad); }
+
+      /* stats */
+      .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.6rem; }
+      .stat { background: #fff; border: 1px solid var(--cg-line); border-radius: 18px; padding: 1.4rem; }
+      .stat b { display: block; font-size: 2.6rem; letter-spacing: -.03em; line-height: 1; color: var(--blue); margin-bottom: .5rem; }
+      .stat p { margin: 0; color: #3a3f4a; font-size: .98rem; }
+      .src { display: block; margin-top: .6rem; font-size: .78rem; color: #8b919c; }
+      .src a { color: #8b919c; }
+
+      /* serp */
+      .serps { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; margin-top: 1.4rem; }
+      .serp { background: #fff; border: 1px solid var(--cg-line); border-radius: 18px; padding: 1.3rem 1.4rem; }
+      .serp .tag { font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-bottom: .8rem; display: inline-flex; gap: .35rem; align-items: center; }
+      .serp.now .tag { color: var(--bad); }
+      .serp.after .tag { color: var(--ok); }
+      .g-url { font-size: .85rem; color: #4d5156; display: flex; align-items: center; gap: .5rem; }
+      .g-url i { width: 26px; height: 26px; border-radius: 50%; background: #f1f3f4; display: grid; place-items: center; font-style: normal; font-size: .75rem; font-weight: 700; color: #1b1e24; flex: none; }
+      .g-title { font-family: Arial, sans-serif; font-size: 1.22rem; color: #1a0dab; margin: .35rem 0 .25rem; line-height: 1.3; }
+      .g-desc { font-family: Arial, sans-serif; font-size: .92rem; color: #4d5156; line-height: 1.5; margin: 0; }
+      .g-desc.empty { color: #9aa0a6; font-style: italic; }
+
+      /* competitors */
+      .bars { background: #fff; border: 1px solid var(--cg-line); border-radius: 18px; padding: 1.4rem; margin-top: 1.4rem; display: grid; gap: .55rem; }
+      .bar { display: grid; grid-template-columns: 220px minmax(0, 1fr) 52px; gap: .8rem; align-items: center; font-size: .94rem; }
+      .bar span.n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .bar .track { height: 12px; border-radius: 99px; background: #eef1f6; overflow: hidden; }
+      .bar .fill { height: 100%; border-radius: 99px; background: #9fb3d6; }
+      .bar.me { font-weight: 700; color: var(--bad); }
+      .bar.me .fill { background: var(--bad); min-width: 4px; }
+      .bar b { text-align: right; }
+
+      /* findings */
+      .find { background: #fff; border: 1px solid var(--cg-line); border-radius: 18px; padding: 1.5rem; margin-top: 1rem; }
+      .find-h { display: flex; align-items: flex-start; gap: .9rem; margin-bottom: 1rem; }
+      .find-h .ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; flex: none; font-size: 1.3rem; }
+      .find-h.high .ic { background: var(--bad-soft); color: var(--bad); }
+      .find-h.med .ic { background: var(--warn-soft); color: var(--warn); }
+      .find-h h3 { font-size: 1.18rem; margin: 0 0 .3rem; line-height: 1.25; }
+      .sev { font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: .2rem .55rem; border-radius: 999px; }
+      .high .sev { background: var(--bad-soft); color: var(--bad); }
+      .med .sev { background: var(--warn-soft); color: var(--warn); }
+      .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
+      .cols h4 { font-size: .8rem; text-transform: uppercase; letter-spacing: .07em; color: var(--cg-muted); margin: 0 0 .35rem; }
+      .cols p { margin: 0; font-size: .97rem; color: #2a2e36; }
+      .cols .fixcol p { color: #14532d; }
+      .quote-chip { display: inline; background: #fff7d6; border-radius: 4px; padding: 0 .25rem; font-style: italic; }
+
+      /* working */
+      .good { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; margin-top: 1.2rem; }
+      .good div { display: flex; gap: .65rem; align-items: flex-start; background: #fff; border: 1px solid var(--cg-line); border-radius: 14px; padding: 1rem 1.1rem; }
+      .good ion-icon { color: var(--ok); font-size: 1.35rem; flex: none; margin-top: .1rem; }
+
+      /* plan */
+      .plan { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.4rem; }
+      .phase { background: #fff; border: 1px solid var(--cg-line); border-radius: 18px; padding: 1.4rem; }
+      .phase .when { font-size: .8rem; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: .07em; }
+      .phase h3 { font-size: 1.2rem; margin: .3rem 0 .8rem; }
+      .phase ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+      .phase li { display: flex; gap: .5rem; font-size: .96rem; }
+      .phase li ion-icon { color: var(--blue); flex: none; margin-top: .25rem; }
+
+      /* ai */
+      .ai { background: var(--cg-ink); color: #e6e9ef; }
+      .ai h2.sec { color: #fff; }
+      .ai p.sub { color: #aab1bd; }
+      .ai .stats .stat { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.12); }
+      .ai .stat p { color: #cfd5df; }
+      .ai .src, .ai .src a { color: #7d8594; }
+      .ai .kicker { color: #8fb4ff; }
+      .ai ul.feed { margin: 1.4rem 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+      .ai ul.feed li { display: flex; gap: .55rem; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: .9rem 1rem; font-size: .96rem; }
+      .ai ul.feed ion-icon { color: #8fb4ff; flex: none; margin-top: .2rem; }
+
+      /* cta */
+      .cta { background: #fff; border: 1px solid var(--cg-line); border-radius: 22px; padding: clamp(1.6rem, 4vw, 2.4rem); display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 1.5rem; align-items: center; }
+      .cta h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: .6rem; }
+      .cta p { color: #3a3f4a; margin: 0 0 .6rem; }
+      .btns { display: flex; flex-wrap: wrap; gap: .7rem; }
+      .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .95rem 1.35rem; border-radius: 999px; font-weight: 700; text-decoration: none; }
+      .btn.fill { background: var(--blue); color: #fff; }
+      .btn.line { border: 2px solid var(--cg-ink); color: var(--cg-ink); }
+
+      @media (max-width: 900px) {
+        .stats, .plan, .cols { grid-template-columns: 1fr; }
+        .serps, .good, .ai ul.feed, .cta { grid-template-columns: 1fr; }
+        .bar { grid-template-columns: 130px minmax(0, 1fr) 44px; font-size: .86rem; }
+      }
+      @media (max-width: 600px) {
+        .score { grid-template-columns: 1fr; justify-items: start; }
+        .btns .btn { width: 100%; justify-content: center; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="cg-strip">
+      <div class="wrap">
+        <a class="cg-brand" href="https://www.codegrity.com/"><img src="/favicon.svg" alt="" width="28" height="28" /><span>Code<span>grity</span></span></a>
+        <p>Search report for <b>Eaglepoint Roofing &amp; Exteriors</b> · eaglepointroofingtx.com · December 2026</p>
+        <a class="jump" href="#plan">Jump to the plan</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="wrap narrow">
+          <h1>Andy, here's how Eaglepoint shows up when homeowners go looking for a roofer.</h1>
+          <p>We reviewed your homepage, city pages, services and gallery, your email setup and how you stack up against other Prosper roofers. You've got a real foundation here. A handful of fixes would make Google, and the AI tools homeowners now ask, a lot more likely to send calls your way.</p>
+        </div>
+      </section>
+
+      <section class="blk" style="padding-top:0">
+        <div class="wrap narrow">
+          <div class="score">
+            <div class="ring" style="--p:33"><div><div><b>5/15</b><small>checks passed</small></div></div></div>
+            <div>
+              <h3>Strong bones, but Google can't read most of it</h3>
+              <p>Your city pages and click-to-call are exactly right. What's missing is mostly behind the scenes: how your pages are labeled for Google, proof that you're licensed and reviewed, and pages for the jobs people search for most.</p>
+              <div class="pills">
+                <span class="pill ok"><ion-icon name="checkmark-circle"></ion-icon>City pages</span>
+                <span class="pill ok"><ion-icon name="checkmark-circle"></ion-icon>Tap-to-call</span>
+                <span class="pill ok"><ion-icon name="checkmark-circle"></ion-icon>Secure site</span>
+                <span class="pill ok"><ion-icon name="checkmark-circle"></ion-icon>Email SPF</span>
+                <span class="pill ok"><ion-icon name="checkmark-circle"></ion-icon>Email DMARC</span>
+                <span class="pill bad"><ion-icon name="close-circle"></ion-icon>Page labels</span>
+                <span class="pill bad"><ion-icon name="close-circle"></ion-icon>Search descriptions</span>
+                <span class="pill bad"><ion-icon name="close-circle"></ion-icon>Reviews shown</span>
+                <span class="pill bad"><ion-icon name="close-circle"></ion-icon>Credentials</span>
+                <span class="pill bad"><ion-icon name="close-circle"></ion-icon>One business name</span>
+                <span class="pill bad"><ion-icon name="close-circle"></ion-icon>Service pages</span>
+                <span class="pill bad"><ion-icon name="close-circle"></ion-icon>Storm damage page</span>
+                <span class="pill bad"><ion-icon name="close-circle"></ion-icon>Unique city content</span>
+                <span class="pill bad"><ion-icon name="close-circle"></ion-icon>Photo descriptions</span>
+                <span class="pill bad"><ion-icon name="close-circle"></ion-icon>Email DKIM</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="blk">
+        <div class="wrap narrow">
+          <span class="kicker"><ion-icon name="people-outline"></ion-icon>How homeowners pick a roofer</span>
+          <h2 class="sec">Referrals start the search. Your site and reviews close it.</h2>
+          <p class="sub">Most homeowners hear a name from a neighbor, then look that company up before they call. Roofing Contractor magazine's 2026 homeowner survey shows what they check.</p>
+          <div class="stats">
+            <div class="stat"><b>62%</b><p>say online reviews are very or extremely important when choosing a roofer.</p><span class="src">Roofing Contractor, 2026 Homeowner Survey</span></div>
+            <div class="stat"><b>46%</b><p>pick between two roofers based on proven experience and roofing certifications.</p><span class="src">Roofing Contractor, 2026 Homeowner Survey</span></div>
+            <div class="stat"><b>39%</b><p>expect a call back the same day. Another 56% expect one within one to two days.</p><span class="src">Roofing Contractor, 2026 Homeowner Survey</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="blk">
+        <div class="wrap narrow">
+          <span class="kicker"><ion-icon name="search-outline"></ion-icon>What Google shows today</span>
+          <h2 class="sec">Your homepage, as it appears in search results</h2>
+          <p class="sub">None of the four main pages we checked have a search description, so Google pulls random text or shows nothing. Here's the difference one line makes.</p>
+          <div class="serps">
+            <div class="serp now">
+              <div class="tag"><ion-icon name="close-circle"></ion-icon>Today</div>
+              <div class="g-url"><i>E</i>eaglepointroofingtx.com</div>
+              <div class="g-title">HOME | Eaglepoint Roofing</div>
+              <p class="g-desc empty">No description. Google fills this space with whatever text it finds.</p>
+            </div>
+            <div class="serp after">
+              <div class="tag"><ion-icon name="checkmark-circle"></ion-icon>After a 10-minute fix</div>
+              <div class="g-url"><i>E</i>eaglepointroofingtx.com</div>
+              <div class="g-title">Roofing &amp; Exteriors in Prosper, TX | Eaglepoint Roofing</div>
+              <p class="g-desc">Veteran-owned roofing in Prosper, Frisco and Collin County. Roof replacement, repair, storm damage and gutters. Free inspections. Call (945) 370-3559.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="blk">
+        <div class="wrap narrow">
+          <span class="kicker"><ion-icon name="podium-outline"></ion-icon>The competition</span>
+          <h2 class="sec">Prosper roofers are stacking up reviews</h2>
+          <p class="sub">Review counts for roofers listed in Prosper on This Old House's local directory, next to the reviews visible on your site today.</p>
+          <div class="bars">
+            <div class="bar"><span class="n">Elevated Roofing</span><div class="track"><div class="fill" style="width:100%"></div></div><b>945</b></div>
+            <div class="bar"><span class="n">Touchstone Roofing</span><div class="track"><div class="fill" style="width:39.6%"></div></div><b>374</b></div>
+            <div class="bar"><span class="n">Peak Roofing and Construction</span><div class="track"><div class="fill" style="width:35.9%"></div></div><b>339</b></div>
+            <div class="bar"><span class="n">DFW Roofing Pro</span><div class="track"><div class="fill" style="width:33.8%"></div></div><b>319</b></div>
+            <div class="bar"><span class="n">Olympic Exteriors</span><div class="track"><div class="fill" style="width:9.4%"></div></div><b>89</b></div>
+            <div class="bar me"><span class="n">Eaglepoint (on your site)</span><div class="track"><div class="fill" style="width:0"></div></div><b>0</b></div>
+          </div>
+          <span class="src">Source: <a href="https://thisoldhouse.com/near-me/texas/prosper/roofing">This Old House, Best roofers in Prosper, TX</a>. Your Google review count may be higher; the point is that none of it shows on your site.</span>
+        </div>
+      </section>
+
+      <section class="blk">
+        <div class="wrap narrow">
+          <span class="kicker"><ion-icon name="checkmark-done-outline"></ion-icon>What's working</span>
+          <h2 class="sec">Credit where it's due</h2>
+          <div class="good">
+            <div><ion-icon name="checkmark-circle"></ion-icon><span><b>Five city pages</b> (Prosper, Frisco, University Park, Highland Park, Collin County). They're the best foundation for local search.</span></div>
+            <div><ion-icon name="checkmark-circle"></ion-icon><span><b>Tap-to-call</b> on every page, so a homeowner on a phone is one tap from calling you.</span></div>
+            <div><ion-icon name="checkmark-circle"></ion-icon><span><b>Veteran-owned</b> is a strong, honest trust signal. It deserves a bigger spot.</span></div>
+            <div><ion-icon name="checkmark-circle"></ion-icon><span><b>Professional email</b> on Google Workspace with SPF and a DMARC policy already set up.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="blk">
+        <div class="wrap narrow">
+          <span class="kicker"><ion-icon name="build-outline"></ion-icon>What to fix</span>
+          <h2 class="sec">Eight findings, most important first</h2>
+
+          <div class="find">
+            <div class="find-h high"><span class="ic"><ion-icon name="document-text-outline"></ion-icon></span><div><h3>Google can't tell what your homepage is about</h3><span class="sev">High impact</span></div></div>
+            <div class="cols">
+              <div><h4>What we found</h4><p>The homepage has no main heading (H1). Every heading is the smallest level (H6), and none of the pages we checked has a search description.</p></div>
+              <div><h4>Why it matters</h4><p>Headings and descriptions are the first things Google reads to decide what a page is about and what to show in results.</p></div>
+              <div class="fixcol"><h4>The fix</h4><p>One H1 per page ("Roofing &amp; Exteriors in Prosper, TX"), real section headings, and a written description for every page. All doable in Wix.</p></div>
+            </div>
+          </div>
+
+          <div class="find">
+            <div class="find-h high"><span class="ic"><ion-icon name="star-outline"></ion-icon></span><div><h3>No reviews or credentials on the site</h3><span class="sev">High impact</span></div></div>
+            <div class="cols">
+              <div><h4>What we found</h4><p>The "What our customers say" section is empty, and no license, insurance or manufacturer certification is mentioned anywhere.</p></div>
+              <div><h4>Why it matters</h4><p>62% of homeowners weigh reviews heavily, and 46% choose between two roofers on credentials. Without them, the next site wins the call.</p></div>
+              <div class="fixcol"><h4>The fix</h4><p>Embed your Google reviews, add your insurance and any manufacturer certifications, and link to your Google profile.</p></div>
+            </div>
+          </div>
+
+          <div class="find">
+            <div class="find-h high"><span class="ic"><ion-icon name="thunderstorm-outline"></ion-icon></span><div><h3>No page for the jobs people search most</h3><span class="sev">High impact</span></div></div>
+            <div class="cols">
+              <div><h4>What we found</h4><p>All 20 services sit on one page with no page of their own. Storm damage gets one short line, and insurance claims aren't mentioned at all.</p></div>
+              <div><h4>Why it matters</h4><p>After a North Texas hailstorm, homeowners search "hail damage roof repair Frisco" and "roof insurance claim help." Google ranks pages built for that search.</p></div>
+              <div class="fixcol"><h4>The fix</h4><p>Dedicated pages for roof replacement, roof repair, storm and hail damage (with how you help with insurance claims), gutters and inspections.</p></div>
+            </div>
+          </div>
+
+          <div class="find">
+            <div class="find-h high"><span class="ic"><ion-icon name="location-outline"></ion-icon></span><div><h3>City pages are near-copies of each other</h3><span class="sev">High impact</span></div></div>
+            <div class="cols">
+              <div><h4>What we found</h4><p>Each city page is about 250 to 300 words with the city name swapped in. The Frisco page footer still says <span class="quote-chip">"Serving the Prosper Texas."</span></p></div>
+              <div><h4>Why it matters</h4><p>Google tends to skip near-duplicate pages. Local details are what make a city page worth showing.</p></div>
+              <div class="fixcol"><h4>The fix</h4><p>Give each city real local content: neighborhoods served, HOA roofing rules, storm history, and photos of jobs in that city.</p></div>
+            </div>
+          </div>
+
+          <div class="find">
+            <div class="find-h med"><span class="ic"><ion-icon name="business-outline"></ion-icon></span><div><h3>Your business name appears three different ways</h3><span class="sev">Medium impact</span></div></div>
+            <div class="cols">
+              <div><h4>What we found</h4><p>"EaglePoint Roofing &amp; Exteriors, LLC," "EaglePoint Industries" and "Eaglepoint Roofing and Exteriors" all appear on the site.</p></div>
+              <div><h4>Why it matters</h4><p>Google and AI tools match your business across the web by name, address and phone. Mismatches weaken that match.</p></div>
+              <div class="fixcol"><h4>The fix</h4><p>Pick one exact name and use it everywhere: the site, Google, Facebook, Instagram and directories.</p></div>
+            </div>
+          </div>
+
+          <div class="find">
+            <div class="find-h med"><span class="ic"><ion-icon name="images-outline"></ion-icon></span><div><h3>Your gallery is invisible to Google</h3><span class="sev">Medium impact</span></div></div>
+            <div class="cols">
+              <div><h4>What we found</h4><p>All 15 gallery photos have blank descriptions and no captions. Other images are labeled with file names like <span class="quote-chip">"shield (6).png."</span></p></div>
+              <div><h4>Why it matters</h4><p>Google can't see photos, only their descriptions. Your best proof of work isn't helping you rank in search or image results.</p></div>
+              <div class="fixcol"><h4>The fix</h4><p>Describe each photo ("Roof replacement in Frisco, TX, architectural shingles") and add a short caption with the job and city.</p></div>
+            </div>
+          </div>
+
+          <div class="find">
+            <div class="find-h med"><span class="ic"><ion-icon name="mail-outline"></ion-icon></span><div><h3>Your emailed quotes may be landing in spam</h3><span class="sev">Medium impact</span></div></div>
+            <div class="cols">
+              <div><h4>What we found</h4><p>Your domain has a strict DMARC policy (quarantine) but no DKIM signature at Google's standard location.</p></div>
+              <div><h4>Why it matters</h4><p>With a strict policy and no DKIM, some legitimate emails, especially forwarded ones, can be sent to spam or quarantined.</p></div>
+              <div class="fixcol"><h4>The fix</h4><p>Turn on DKIM in Google Workspace and add one DNS record. About 15 minutes.</p></div>
+            </div>
+          </div>
+
+          <div class="find">
+            <div class="find-h med"><span class="ic"><ion-icon name="create-outline"></ion-icon></span><div><h3>Every button sends people somewhere else first</h3><span class="sev">Medium impact</span></div></div>
+            <div class="cols">
+              <div><h4>What we found</h4><p>There's no estimate form on the homepage or city pages. Every "Free Inspection" button goes to a separate contact page.</p></div>
+              <div><h4>Why it matters</h4><p>Every extra click loses people, especially on a phone at 9pm after a storm when you can't answer.</p></div>
+              <div class="fixcol"><h4>The fix</h4><p>A short form (name, phone, address, what happened) right on the homepage and each city page.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="blk ai">
+        <div class="wrap narrow">
+          <span class="kicker"><ion-icon name="sparkles-outline"></ion-icon>The new front door</span>
+          <h2 class="sec">Homeowners are asking AI for roofers now</h2>
+          <p class="sub">ChatGPT, Google's AI answers and similar tools are quickly becoming how people find local businesses, and they recommend only a handful of names.</p>
+          <div class="stats">
+            <div class="stat"><b>45%</b><p>of consumers now use AI tools to find local businesses, up from 6% a year earlier.</p><span class="src">BrightLocal, via <a href="https://news.designrush.com/ai-local-business-discovery-website-strategy">DesignRush</a></span></div>
+            <div class="stat"><b>1.2%</b><p>of local businesses get recommended by AI search. The rest are effectively invisible there.</p><span class="src"><a href="https://natlawreview.com/press-releases/ai-search-recommends-only-12-local-businesses-rest-are-invisible">National Law Review</a></span></div>
+            <div class="stat"><b>58%</b><p>fewer clicks go to the top Google result when an AI answer appears above it.</p><span class="src"><a href="https://ahrefs.com/blog/ai-overviews-reduce-clicks-update/">Ahrefs, Feb 2026</a></span></div>
+          </div>
+          <ul class="feed">
+            <li><ion-icon name="checkmark-circle"></ion-icon>One consistent business name, phone and city everywhere</li>
+            <li><ion-icon name="checkmark-circle"></ion-icon>Clear service pages that answer real questions</li>
+            <li><ion-icon name="checkmark-circle"></ion-icon>Reviews that mention the service and the city</li>
+            <li><ion-icon name="checkmark-circle"></ion-icon>Credentials stated plainly on your site</li>
+          </ul>
+          <p class="sub" style="margin-top:1rem">These are the same fixes as above. Doing them once helps you on Google and in AI answers.</p>
+        </div>
+      </section>
+
+      <section class="blk" id="plan">
+        <div class="wrap narrow">
+          <span class="kicker"><ion-icon name="map-outline"></ion-icon>The plan</span>
+          <h2 class="sec">What to do, in order</h2>
+          <div class="plan">
+            <div class="phase">
+              <span class="when">This week</span>
+              <h3>Quick wins</h3>
+              <ul>
+                <li><ion-icon name="arrow-forward"></ion-icon>Pick one business name and use it everywhere</li>
+                <li><ion-icon name="arrow-forward"></ion-icon>Write a search description for every page</li>
+                <li><ion-icon name="arrow-forward"></ion-icon>Fix the homepage headings</li>
+                <li><ion-icon name="arrow-forward"></ion-icon>Embed your Google reviews</li>
+                <li><ion-icon name="arrow-forward"></ion-icon>Turn on DKIM for your email</li>
+              </ul>
+            </div>
+            <div class="phase">
+              <span class="when">Next 30 days</span>
+              <h3>Build trust and pages</h3>
+              <ul>
+                <li><ion-icon name="arrow-forward"></ion-icon>Add license, insurance and certifications</li>
+                <li><ion-icon name="arrow-forward"></ion-icon>Storm and hail damage page with insurance help</li>
+                <li><ion-icon name="arrow-forward"></ion-icon>Pages for replacement, repair and gutters</li>
+                <li><ion-icon name="arrow-forward"></ion-icon>Describe and caption gallery photos</li>
+                <li><ion-icon name="arrow-forward"></ion-icon>Estimate form on the homepage</li>
+              </ul>
+            </div>
+            <div class="phase">
+              <span class="when">Next 90 days</span>
+              <h3>Own your area</h3>
+              <ul>
+                <li><ion-icon name="arrow-forward"></ion-icon>Rewrite each city page with local detail</li>
+                <li><ion-icon name="arrow-forward"></ion-icon>Ask every happy customer for a Google review</li>
+                <li><ion-icon name="arrow-forward"></ion-icon>Add a job photo after every project</li>
+                <li><ion-icon name="arrow-forward"></ion-icon>Get ready for spring storm season</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="blk">
+        <div class="wrap narrow">
+          <div class="cta">
+            <div>
+              <h2>Do it yourself, or let us handle it.</h2>
+              <p>Everything in the "This week" column you can do yourself in Wix, and this report is yours either way. If you'd rather stay on roofs, Codegrity can take care of all of it, from the quick fixes to the new pages, and keep it up to date.</p>
+              <p>Codegrity is based in McKinney and builds for local businesses.</p>
+            </div>
+            <div class="btns">
+              <a class="btn fill" href="sms:+19728387422"><ion-icon name="chatbubble-outline"></ion-icon>Text PJ</a>
+              <a class="btn line" href="tel:+19728387422"><ion-icon name="call-outline"></ion-icon>(972) 838-7422</a>
+            </div>
+          </div>
+          <p class="src" style="margin-top:1.2rem">Findings reflect a review of eaglepointroofingtx.com and its public DNS records in December 2026. Review counts come from the directory linked above. Statistics are from the sources cited beside them.</p>
+        </div>
+      </section>
+    </main>
+    <footer class="foot"><div class="wrap"><span>Prepared for Eaglepoint Roofing &amp; Exteriors by Codegrity LLC.</span> <a href="https://www.codegrity.com/">codegrity.com</a></div></footer>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/ionicons@8.1.0/dist/ionicons/ionicons.esm.js"></script>
+  </body>
+</html>
