@@ -82,3 +82,31 @@ Earlier entries are the record of decisions; later runs should not redo or rever
 - Descriptions over ~165: services (175), checkup (170), ai-opportunity-audit (170), work/dailyprimestore (170), fractional-cto (168), integrations (167), how-we-use-ai (167), legacy-modernization (166), blog/taking-over (166).
 - Service pages still do not link to the three new blog posts (content change, flagged to PJ).
 - Retry PageSpeed API.
+
+## 2026-12-15 (scheduled run)
+
+### Scores
+- PageSpeed Insights API: unreachable again (WebFetch asks for approval, nobody there in an unattended run). Still no official baseline. Live pages could not be fetched either, for the same reason; deploy confirmed by Vercel status only.
+- Substitute: local Lighthouse 12, mobile, fonts/icons/gtag blocked.
+  - / : perf 99 (was 100), a11y 100, best practices 100 (was 96), SEO 100
+  - /local : perf 99 (same), a11y 100, best practices 100 (was 96), SEO 100
+  - /checkup : perf 99 (was 100), a11y 100, best practices 100 (was 96), SEO 100
+  - /services : perf 99 (was 100), a11y 100, best practices 100 (was 96), SEO 100
+- The differences are not site changes: perf is noise, and best practices rose because external requests were blocked inside Lighthouse this time, so they no longer log console errors.
+
+### Audit (24 indexable pages + 404)
+- Passed: unique titles/descriptions, one H1 each, no heading skips, canonicals, OG images, alt text, image width/height, internal links and #anchors, JSON-LD parses, viewport, sitemap 24 URLs matching pages.json, robots.txt, no horizontal scroll on any indexable page at 1440 and 390.
+- FAQPage schema compared with visible FAQ text: matches everywhere. Homepage questions are worded slightly differently ("Where is Codegrity located?" vs visible "Where are you located?"), answers match; left as is.
+
+### Changed (commit db8ff6d, Vercel deploy: success)
+Meta descriptions only, same claims, shorter:
+1. services 175 -> 161
+2. checkup 170 -> 158
+3. ai-opportunity-audit 170 -> 160
+4. work/dailyprimestore 170 -> 163
+5. fractional-cto 168 -> 162
+
+### Deferred
+- Descriptions 166 to 167: integrations, how-we-use-ai, legacy-modernization, blog/taking-over. Marginal; fine to leave.
+- checkup title (68), local and work (63), services (62): accepted unless a clean shortening appears.
+- For PJ (content): service pages do not link to the related blog posts (each of the three newer posts has one in-page link, from /blog); no page body links to /checkup (header and footer only).
