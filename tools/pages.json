@@ -142,7 +142,7 @@
     "services.html": {
       "path": "/services",
       "title": "Software Development Services in Dallas-Fort Worth | Codegrity",
-      "description": "Senior engineering for companies with a small or overloaded dev team: API integrations, .NET and legacy modernization, production bugs, project takeovers, fractional CTO help.",
+      "description": "Senior engineering for companies with a small or overloaded dev team: API integrations, .NET and legacy work, production bugs, project takeovers, fractional CTO.",
       "crumb": "Services"
     },
     "integrations.html": {
@@ -181,7 +181,7 @@
     "fractional-cto.html": {
       "path": "/fractional-cto",
       "title": "Fractional CTO in Dallas-Fort Worth | Codegrity",
-      "description": "Part-time senior technical leadership for small and mid-sized companies: architecture, build-or-buy calls, code and vendor reviews, hiring and AI strategy. $100-125/hr.",
+      "description": "Part-time senior technical leadership for small and mid-sized companies: architecture, build-or-buy, code and vendor reviews, hiring and AI strategy. $100-125/hr.",
       "crumb": "Fractional CTO",
       "parentCrumb": {
         "name": "Services",
@@ -199,7 +199,7 @@
     "ai-opportunity-audit.html": {
       "path": "/ai-opportunity-audit",
       "title": "AI Opportunity Audit for Small Businesses, $1,500 | Codegrity",
-      "description": "A fixed-price AI readiness assessment: we review your workflows and systems, rank the automations worth building, and hand you costs and a 90-day plan in 7 business days.",
+      "description": "Fixed-price AI readiness assessment: we review your workflows and systems, rank the automations worth building, with costs and a 90-day plan in 7 business days.",
       "crumb": "AI Opportunity Audit",
       "priority": "0.9"
     },
@@ -226,7 +226,7 @@
     "work/dailyprimestore.html": {
       "path": "/work/dailyprimestore",
       "title": "Case Study: DailyPrimeStore AI Content Pipeline | Codegrity",
-      "description": "How we built DailyPrimeStore: AI agents and scheduled jobs that research deals, verify prices, render images and video, post to several platforms and send a weekly email.",
+      "description": "How we built DailyPrimeStore: AI agents and scheduled jobs that research deals, verify prices, render images and video, post to several platforms and email weekly.",
       "crumb": "DailyPrimeStore",
       "parentCrumb": {
         "name": "Work",
@@ -352,7 +352,7 @@
     "checkup.html": {
       "path": "/checkup",
       "title": "Free Business Checkup: Email, Website and Google Listing | Codegrity",
-      "description": "Free checkup for small businesses. See if your email lands in spam, what's wrong with your website, and whether your Google listing is complete, with plain-English fixes.",
+      "description": "Free small business checkup: see if your email lands in spam, what's wrong with your website and if your Google listing is complete, with plain-English fixes.",
       "crumb": "Business Checkup",
       "image": "/images/og-checkup.png",
       "imageAlt": "Codegrity Business Checkup: find what's quietly costing you customers. Free email, website and Google listing check."
