@@ -148,4 +148,18 @@
       }
     });
   });
+
+  /* ---------- approved reviews (section stays hidden until there's at least one) ---------- */
+  fetch("/api/reviews").then(function (r) { return r.json(); }).then(function (j) {
+    if (!j.count) return;
+    function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+    function stars(n) { return "\u2605\u2605\u2605\u2605\u2605".slice(0, n) + "\u2606\u2606\u2606\u2606\u2606".slice(0, 5 - n); }
+    $("revSummary").innerHTML = '<span class="stars-big">' + stars(Math.round(j.average)) + "</span> " + j.average.toFixed(1) + " from " + j.count + " customer" + (j.count > 1 ? "s" : "");
+    $("revList").innerHTML = j.reviews.map(function (r) {
+      return '<article class="rev"><div class="st" aria-label="' + r.rating + ' out of 5 stars">' + stars(r.rating) + "</div><p>" + esc(r.body) + "</p>" +
+        (r.photos.length ? '<div class="ph">' + r.photos.slice(0, 3).map(function (u) { return '<img src="' + esc(u) + '" alt="Project photo from ' + esc(r.name) + '" loading="lazy" />'; }).join("") + "</div>" : "") +
+        '<div class="who">' + esc(r.name) + (r.city ? " <span>&middot; " + esc(r.city) + "</span>" : "") + "</div></article>";
+    }).join("");
+    $("reviews").hidden = false;
+  }).catch(function () {});
 })();

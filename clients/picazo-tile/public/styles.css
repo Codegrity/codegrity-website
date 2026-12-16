@@ -11,7 +11,7 @@ html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-t
 body { margin: 0; background: #fff; color: var(--ink); font-family: var(--font); font-size: 1.0625rem; line-height: 1.6; overflow-x: hidden; }
 img { max-width: 100%; display: block; }
 a { color: inherit; }
-a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, label:focus-within { outline: 3px solid var(--volt); outline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, .drop:focus-within, .up:focus-within { outline: 3px solid var(--volt); outline-offset: 3px; }
 h1, h2, h3, h4 { margin: 0; line-height: 1.08; letter-spacing: -0.01em; text-wrap: balance; font-family: var(--display); }
 p { margin: 0 0 1em; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -158,3 +158,15 @@ legend { font-size: .82rem; text-transform: uppercase; letter-spacing: .08em; co
   .lead-in { grid-template-columns: 1fr; }
   .ctas .btn { width: 100%; }
 }
+
+/* reviews */
+.reviews { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.rev { border: 1px solid var(--line); border-radius: 14px; padding: 1.2rem; background: #fff; display: flex; flex-direction: column; gap: .6rem; }
+.rev .st { color: #f5b301; font-size: 1.15rem; letter-spacing: .08em; }
+.rev p { margin: 0; color: #2b2f37; }
+.rev .who { font-weight: 700; font-size: .92rem; color: var(--brand); margin-top: auto; }
+.rev .who span { font-weight: 500; color: var(--muted); }
+.rev .ph { display: grid; grid-template-columns: repeat(3, 1fr); gap: .35rem; }
+.rev .ph img { aspect-ratio: 1; object-fit: cover; border-radius: 8px; width: 100%; }
+.stars-big { color: #f5b301; letter-spacing: .06em; }
+@media (max-width: 820px) { .reviews { grid-template-columns: 1fr; } }

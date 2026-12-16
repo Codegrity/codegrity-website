@@ -14,13 +14,22 @@ MONTHLY_CAP = "300"
 LEAD_TO = "REPLACE_WITH_CLEO_EMAIL"
 LEAD_BCC = "psojdei@codegrity.com"
 LEAD_FROM = "Picazo Tile & Stone Website <leads@picazotileandstone.com>"
+# Cheap model that screens review photos before Cleo sees them (supported to at least July 2027).
+SCREEN_MODEL = "gemini-3.5-flash-lite"
+# Cleo's Google review link, shown after someone leaves a review on the site. Fill in once we have it.
+GOOGLE_REVIEW_URL = ""
 # Public half of the Turnstile bot check (safe to publish).
 TURNSTILE_SITE_KEY = ""
 
 # Secrets, set in the Cloudflare dashboard, never committed:
-#   GEMINI_API_KEY, RESEND_API_KEY, TURNSTILE_SECRET
+#   GEMINI_API_KEY, RESEND_API_KEY, TURNSTILE_SECRET,
+#   ADMIN_PASSWORD (Cleo's review-link page), REVIEW_SECRET (signs approve links)
 
 [[d1_databases]]
 binding = "DB"
 database_name = "picazo-tile"
 database_id = "REPLACE_AFTER_wrangler_d1_create"
+
+[[r2_buckets]]
+binding = "PHOTOS"
+bucket_name = "picazo-tile-photos"
