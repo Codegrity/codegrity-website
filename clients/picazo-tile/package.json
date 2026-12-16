@@ -3,9 +3,9 @@
   "private": true,
   "description": "picazotileandstone.com, built and hosted by Codegrity",
   "scripts": {
-    "db:local": "wrangler d1 execute picazo-tile --local --file=schema.sql",
+    "db:local": "wrangler d1 execute picazotileandstone --local --file=schema.sql",
     "dev": "wrangler pages dev public --port 8788",
-    "db:remote": "wrangler d1 execute picazo-tile --remote --file=schema.sql",
+    "db:remote": "wrangler d1 execute picazotileandstone --remote --file=schema.sql",
     "smoke": "node scripts/smoke-gemini.mjs"
   },
   "devDependencies": {

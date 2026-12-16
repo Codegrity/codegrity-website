@@ -29,7 +29,7 @@ TURNSTILE_SITE_KEY = ""
 
 [[d1_databases]]
 binding = "DB"
-database_name = "picazo-tile"
+database_name = "picazotileandstone"
 database_id = "c775126f-9a16-4274-a8e7-2ef2775fe54f"
 
 [[r2_buckets]]

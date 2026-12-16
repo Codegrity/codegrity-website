@@ -27,7 +27,7 @@ npm run dev        # http://localhost:8788, .dev.vars sets MOCK_AI=1 (returns th
 ## One-time setup (PJ)
 1. **Cloudflare** (Codegrity account): Workers & Pages > Create > Pages > Connect to Git > `Codegrity/codegrity-website`.
    Root directory `clients/picazo-tile`, build command none, output `public`. Build watch paths: `clients/picazo-tile/*`.
-2. **D1 + R2**: `npx wrangler d1 create picazo-tile`, paste the id into `wrangler.toml`, then `npm run db:remote`.
+2. **D1 + R2**: `npx wrangler d1 create picazotileandstone`, paste the id into `wrangler.toml`, then `npm run db:remote`.
    R2: `npx wrangler r2 bucket create picazo-tile-photos` (R2 needs a card on the Cloudflare account; free up to 10 GB).
 3. **Google AI** (aistudio.google.com, signed in as Codegrity): create an API key on a project with billing on.
    In Google Cloud Billing, add a budget alert at $25/month. The 300/month cap in our code is the real spending limit (about $10/month at 1K images).
