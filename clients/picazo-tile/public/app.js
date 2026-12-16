@@ -1,0 +1,151 @@
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- gallery filter ---------- */
+  var tabs = $("tabs");
+  tabs.addEventListener("click", function (e) {
+    var t = e.target.closest("button"); if (!t) return;
+    tabs.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b === t); b.setAttribute("aria-pressed", b === t ? "true" : "false"); });
+    var f = t.getAttribute("data-f");
+    document.querySelectorAll(".gallery .shot").forEach(function (el) {
+      var show = f === "all" || el.getAttribute("data-cat").split(" ").indexOf(f) > -1;
+      el.hidden = !show;
+      el.classList.toggle("big", show && f === "all" && el === el.parentNode.firstElementChild);
+    });
+  });
+
+  /* ---------- helpers ---------- */
+  function digits(s) { var d = String(s || "").replace(/\D/g, ""); if (d.length === 11 && d[0] === "1") d = d.slice(1); return d; }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k) || ""; localStorage.setItem(k, v); } catch (e) { return ""; } }
+
+  // Shrink a photo in the browser before upload: faster on cell data, and the AI doesn't need more.
+  function shrink(file, maxEdge, quality) {
+    return new Promise(function (resolve, reject) {
+      function draw(src, w, h) {
+        var s = Math.min(1, maxEdge / Math.max(w, h));
+        var c = document.createElement("canvas");
+        c.width = Math.round(w * s); c.height = Math.round(h * s);
+        c.getContext("2d").drawImage(src, 0, 0, c.width, c.height);
+        resolve(c.toDataURL("image/jpeg", quality));
+      }
+      if (window.createImageBitmap) {
+        createImageBitmap(file, { imageOrientation: "from-image" }).then(function (bmp) { draw(bmp, bmp.width, bmp.height); }).catch(viaImg);
+      } else viaImg();
+      function viaImg() {
+        var img = new Image(), url = URL.createObjectURL(file);
+        img.onload = function () { URL.revokeObjectURL(url); draw(img, img.naturalWidth, img.naturalHeight); };
+        img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("decode")); };
+        img.src = url;
+      }
+    });
+  }
+
+  function post(url, data) {
+    return fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j._status = r.status; return j; }); })
+      .catch(function () { return { _status: 0, message: "No connection. Check your signal and try again." }; });
+  }
+
+  /* ---------- Turnstile bot check (only if configured) ---------- */
+  var ts = { ready: false, ids: {} };
+  fetch("/api/config").then(function (r) { return r.json(); }).then(function (cfg) {
+    if (!cfg.turnstileSiteKey) return;
+    window.__tsLoad = function () {
+      ["tsDesign", "tsEstimate"].forEach(function (id) {
+        ts.ids[id] = window.turnstile.render("#" + id, { sitekey: cfg.turnstileSiteKey, appearance: "interaction-only", theme: id === "tsDesign" ? "dark" : "light" });
+      });
+      ts.ready = true;
+    };
+    var s = document.createElement("script");
+    s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__tsLoad";
+    s.async = true; document.head.appendChild(s);
+  }).catch(function () {});
+  function tsToken(id) { return ts.ready && window.turnstile ? window.turnstile.getResponse(ts.ids[id]) || "" : ""; }
+  function tsReset(id) { if (ts.ready && window.turnstile) window.turnstile.reset(ts.ids[id]); }
+
+  /* ---------- bathroom designer ---------- */
+  var form = $("designer"), file = $("file"), drop = $("drop"), dropTxt = $("dropTxt"), result = $("result"), go = $("go"), after = $("afterActions");
+  var photo = null;
+  form.name.value = store("pts_name"); form.phone.value = store("pts_phone");
+
+  file.addEventListener("change", function () {
+    var f = file.files && file.files[0]; if (!f) return;
+    dropTxt.innerHTML = '<div class="spin"></div>';
+    shrink(f, 1536, 0.85).then(function (dataUrl) {
+      photo = dataUrl;
+      drop.querySelectorAll("img,.change").forEach(function (n) { n.remove(); });
+      var img = document.createElement("img"); img.alt = "Your bathroom"; img.src = dataUrl; drop.appendChild(img);
+      var ch = document.createElement("span"); ch.className = "change"; ch.textContent = "Change photo"; drop.appendChild(ch);
+      dropTxt.style.visibility = "hidden";
+    }).catch(function () {
+      photo = null; dropTxt.style.visibility = "visible";
+      dropTxt.innerHTML = '<ion-icon name="alert-circle-outline"></ion-icon><br />That photo type didn\'t open. Please use a JPG or PNG photo.';
+    });
+  });
+
+  function show(icon, title, text, cls) {
+    result.className = "result" + (cls ? " " + cls : "");
+    result.innerHTML = "<div>" + (icon === "spin" ? '<div class="spin"></div>' : '<ion-icon name="' + icon + '"></ion-icon>') + "<b>" + title + "</b>" + (text || "") + "</div>";
+  }
+
+  var steps = ["Measuring your space", "Laying your tile", "Setting the fixtures", "Adding the final touches"], timer;
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = form.name.value.trim(), phone = digits(form.phone.value);
+    if (!photo) { show("camera-outline", "Add a photo first", "Tap the box on the left to add a photo of your bathroom.", "err"); drop.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    if (!name) { show("person-outline", "Add your name", "So Cleo knows who the design is for.", "err"); form.name.focus(); return; }
+    if (phone.length !== 10) { show("call-outline", "Add your phone number", "A 10-digit number, so Cleo can reach you about your project.", "err"); form.phone.focus(); return; }
+    store("pts_name", name); store("pts_phone", form.phone.value.trim());
+
+    var picks = {}; ["material", "color", "shower", "fixtures"].forEach(function (k) { picks[k] = form.querySelector('input[name="' + k + '"]:checked').value; });
+    go.disabled = true; after.classList.remove("on");
+    var i = 0; show("spin", steps[0], "This takes about 20 seconds.");
+    timer = setInterval(function () { i = Math.min(i + 1, steps.length - 1); show("spin", steps[i], "This takes about 20 seconds."); }, 5000);
+    if (window.matchMedia("(max-width: 820px)").matches) result.scrollIntoView({ behavior: "smooth", block: "center" });
+
+    post("/api/design", { name: name, phone: phone, picks: picks, photo: photo, turnstile: tsToken("tsDesign") }).then(function (j) {
+      clearInterval(timer); go.disabled = false; tsReset("tsDesign");
+      if (j.image) {
+        result.className = "result on";
+        result.innerHTML = '<span class="tag">Your design</span>';
+        var img = new Image(); img.alt = "Your bathroom with the finishes you picked"; img.src = j.image; result.appendChild(img);
+        after.classList.add("on");
+        go.innerHTML = '<ion-icon name="sparkles"></ion-icon>Make another design';
+        if (window.gtag) window.gtag("event", "designer_complete");
+      } else {
+        show(j._status === 429 ? "time-outline" : "alert-circle-outline", j._status === 429 ? "Thanks for trying the designer" : "Let's try that again", j.message || "Something went wrong. Please try again.", "err");
+      }
+    });
+  });
+
+  $("again").addEventListener("click", function () { form.querySelector("fieldset").scrollIntoView({ behavior: "smooth", block: "start" }); });
+
+  /* ---------- estimate form ---------- */
+  var est = $("estimateForm"), estPhotos = $("estPhotos"), estTxt = $("estPhotosTxt"), estMsg = $("estMsg"), estBtn = $("estBtn");
+  estPhotos.addEventListener("change", function () {
+    var n = Math.min(estPhotos.files.length, 3);
+    estTxt.textContent = n ? n + " photo" + (n > 1 ? "s" : "") + " added" + (estPhotos.files.length > 3 ? " (first 3 will send)" : "") : "Add photos of your space (optional, up to 3)";
+  });
+  est.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = est.name.value.trim(), phone = digits(est.phone.value);
+    estMsg.className = "msg bad";
+    if (!name) { estMsg.textContent = "Please add your name."; est.name.focus(); return; }
+    if (phone.length !== 10) { estMsg.textContent = "Please add a 10-digit phone number."; est.phone.focus(); return; }
+    estBtn.disabled = true; estMsg.className = "msg"; estMsg.textContent = "Sending...";
+    var files = Array.prototype.slice.call(estPhotos.files || [], 0, 3);
+    Promise.all(files.map(function (f) { return shrink(f, 1600, 0.82).catch(function () { return null; }); })).then(function (photos) {
+      return post("/api/estimate", { name: name, phone: phone, message: est.message.value, website: est.website.value, photos: photos.filter(Boolean), turnstile: tsToken("tsEstimate") });
+    }).then(function (j) {
+      estBtn.disabled = false; tsReset("tsEstimate");
+      if (j.ok) {
+        est.reset(); estTxt.textContent = "Add photos of your space (optional, up to 3)";
+        estMsg.className = "msg ok"; estMsg.textContent = "Thanks! Cleo will reach out soon. Need him sooner? Call (817) 317-1913.";
+        if (window.gtag) window.gtag("event", "generate_lead");
+      } else {
+        estMsg.className = "msg bad"; estMsg.textContent = j.message || "That didn't send. Please call or text (817) 317-1913.";
+      }
+    });
+  });
+})();
