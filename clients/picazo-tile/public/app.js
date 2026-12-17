@@ -109,7 +109,12 @@
       if (j.image) {
         result.className = "result on";
         result.innerHTML = '<span class="tag">Your design</span>';
-        var img = new Image(); img.alt = "Your bathroom with the finishes you picked"; img.src = j.image; result.appendChild(img);
+        var img = new Image(); img.alt = "Your bathroom with the finishes you picked"; img.src = j.image;
+        // Tap to see it full size (a blob URL works on iPhone, where data: links don't open).
+        var link = document.createElement("a"); link.target = "_blank"; link.rel = "noopener"; link.setAttribute("aria-label", "Open your design full size");
+        fetch(j.image).then(function (r) { return r.blob(); }).then(function (b) { link.href = URL.createObjectURL(b); }).catch(function () { link.href = j.image; });
+        link.appendChild(img); result.appendChild(link);
+        var z = document.createElement("span"); z.className = "zoom"; z.textContent = "Tap to enlarge"; result.appendChild(z);
         after.classList.add("on");
         go.innerHTML = '<ion-icon name="sparkles"></ion-icon>Make another design';
         if (window.gtag) window.gtag("event", "designer_complete");

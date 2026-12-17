@@ -18,7 +18,7 @@ export const OPTIONS = {
   shower: {
     walkin: { label: "Walk-in with glass", prompt: "a walk-in tiled shower with frameless clear glass, a tiled niche and a tiled floor" },
     tub: { label: "Tub with tile surround", prompt: "a bathtub with a full tiled surround up to the ceiling" },
-    keep: { label: "Keep my layout", prompt: "the same shower and tub layout the room has now, with all new tile" },
+    keep: { label: "Keep my layout", prompt: "exactly the shower and tub layout the room has now, re-tiled. If the room has no shower or tub (a half bath or powder room), do not add one: tile the floor and add a tiled accent wall or wainscot behind the sink instead" },
   },
   fixtures: {
     black: { label: "Matte black", prompt: "matte black" },
@@ -45,8 +45,8 @@ export function picksText(picks) {
 export function buildPrompt(picks) {
   const o = (k) => OPTIONS[k][picks[k]].prompt;
   return [
-    "This is a homeowner's photo of their bathroom. Show this same bathroom after a professional tile and stone remodel.",
-    "Keep the exact same camera angle, room size and shape, walls, ceiling, window and door positions, so the homeowner instantly recognizes their own room.",
+    "Edit this homeowner's photo of their bathroom to show the same room after a professional tile and stone remodel. This is an edit of their photo, not a new image.",
+    "Keep the exact same camera angle, framing, room size and shape, walls, ceiling, mirror, window and door positions, and keep the toilet, sink and vanity where they are, so the homeowner instantly recognizes their own room.",
     `Floors and shower walls: ${o("material")}, in ${o("color")}.`,
     `Shower: ${o("shower")}.`,
     `Faucets, shower head, drain and cabinet hardware in ${o("fixtures")}.`,

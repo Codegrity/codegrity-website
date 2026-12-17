@@ -101,7 +101,10 @@ legend { font-size: .82rem; text-transform: uppercase; letter-spacing: .08em; co
 .result ion-icon { font-size: 2.2rem; color: var(--volt-hi); }
 .result b { display: block; color: #fff; font-family: var(--display); font-size: 1.15rem; margin: .4rem 0 .3rem; }
 .result.on { padding: 0; border-color: var(--volt); box-shadow: 0 0 0 1px var(--volt), 0 0 30px -6px rgba(31,123,255,.7); }
-.result.on img { width: 100%; height: 100%; object-fit: cover; }
+.result.on { aspect-ratio: auto; display: block; }
+.result.on a { display: block; }
+.result.on img { width: 100%; height: auto; max-height: 80vh; object-fit: contain; margin: 0 auto; }
+.result .zoom { position: absolute; right: .7rem; bottom: .7rem; background: rgba(7,22,52,.85); color: #fff; font-size: .8rem; font-weight: 700; padding: .3rem .65rem; border-radius: 999px; pointer-events: none; }
 .result.err { border-color: #f5b301; }
 .result .tag { position: absolute; top: .7rem; left: .7rem; background: var(--volt); color: #fff; font-weight: 700; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; padding: .3rem .65rem; border-radius: 999px; }
 .after-actions { display: none; gap: .5rem; margin-top: .7rem; flex-wrap: wrap; }
