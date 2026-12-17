@@ -2,6 +2,7 @@
 
 Cleo Picazo's website, built and hosted by Codegrity on Cloudflare Pages (Codegrity's account).
 Test address: https://picazo-tile.pages.dev (kept out of Google). Pushes to `main` deploy automatically.
+Status (Dec 17): real AI designs on, picazotileandstone.com on Cloudflare DNS, Resend domain verified, secrets set.
 Not part of codegrity.com: `clients/` is excluded from the Vercel deploy in `.vercelignore`.
 
 - `public/`: the site (one page for now: gallery, before/after, bathroom designer, estimate form, service areas)
