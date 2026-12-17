@@ -71,7 +71,7 @@ p { margin: 0 0 1em; }
 .ba figcaption.after { background: var(--volt); }
 
 /* designer */
-.viz { background: linear-gradient(160deg, #071634, #0d2350); color: #fff; border-top: 0; position: relative; overflow: hidden; }
+.viz { background: linear-gradient(160deg, #071634, #0d2350); color: #fff; border-top: 0; position: relative; overflow: hidden; overflow: clip; }
 .viz::before { content: ""; position: absolute; inset: auto -10% -40% 40%; height: 120%; background: radial-gradient(closest-side, rgba(31,123,255,.32), transparent); pointer-events: none; }
 .viz h2 { color: #fff; }
 .viz p.lead { color: #c3d0e6; }

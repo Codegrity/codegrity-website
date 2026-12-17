@@ -17,6 +17,11 @@
 
   /* ---------- helpers ---------- */
   function digits(s) { var d = String(s || "").replace(/\D/g, ""); if (d.length === 11 && d[0] === "1") d = d.slice(1); return d; }
+  // Scroll the page itself (not an inner box) so a section is in view under the sticky header.
+  function scrollToEl(el, center) {
+    var r = el.getBoundingClientRect(), top = r.top + window.pageYOffset - (center ? Math.max(90, (window.innerHeight - r.height) / 2) : 90);
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  }
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k) || ""; localStorage.setItem(k, v); } catch (e) { return ""; } }
 
   // Shrink a photo in the browser before upload: faster on cell data, and the AI doesn't need more.
@@ -93,7 +98,7 @@
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var name = form.name.value.trim(), phone = digits(form.phone.value);
-    if (!photo) { show("camera-outline", "Add a photo first", "Tap the box on the left to add a photo of your bathroom.", "err"); drop.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    if (!photo) { show("camera-outline", "Add a photo first", "Tap the box on the left to add a photo of your bathroom.", "err"); scrollToEl(drop, true); return; }
     if (!name) { show("person-outline", "Add your name", "So Cleo knows who the design is for.", "err"); form.name.focus(); return; }
     if (phone.length !== 10) { show("call-outline", "Add your phone number", "A 10-digit number, so Cleo can reach you about your project.", "err"); form.phone.focus(); return; }
     store("pts_name", name); store("pts_phone", form.phone.value.trim());
@@ -102,7 +107,7 @@
     go.disabled = true; after.classList.remove("on");
     var i = 0; show("spin", steps[0], "This takes about 20 seconds.");
     timer = setInterval(function () { i = Math.min(i + 1, steps.length - 1); show("spin", steps[i], "This takes about 20 seconds."); }, 5000);
-    if (window.matchMedia("(max-width: 820px)").matches) result.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (window.matchMedia("(max-width: 820px)").matches) scrollToEl(result, true);
 
     post("/api/design", { name: name, phone: phone, picks: picks, photo: photo, turnstile: tsToken("tsDesign") }).then(function (j) {
       clearInterval(timer); go.disabled = false; tsReset("tsDesign");
@@ -124,7 +129,7 @@
     });
   });
 
-  $("again").addEventListener("click", function () { form.querySelector("fieldset").scrollIntoView({ behavior: "smooth", block: "start" }); });
+  $("again").addEventListener("click", function () { scrollToEl(form.querySelector("fieldset"), false); });
 
   /* ---------- estimate form ---------- */
   var est = $("estimateForm"), estPhotos = $("estPhotos"), estTxt = $("estPhotosTxt"), estMsg = $("estMsg"), estBtn = $("estBtn");
