@@ -40,14 +40,12 @@ export function passwordOk(env, given) {
 }
 
 // Asks a low-cost Gemini model whether each photo is a normal photo of home remodeling work.
-// Returns an array of booleans (true = OK to show). If screening can't run, every photo is held back
+// Returns { ok: [booleans], error }. If screening can't run, every photo is held back (error says why)
 // and Cleo still sees them in his email, so nothing inappropriate can reach the site by accident.
 export async function screenPhotos(env, photos) {
-  if (!photos.length) return [];
-  if (env.MOCK_AI === "1") return photos.map(() => true);
-  if (!env.GEMINI_API_KEY) return photos.map(() => false);
-  const model = env.SCREEN_MODEL || "gemini-3.5-flash-lite";
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+  if (!photos.length) return { ok: [], error: "" };
+  if (env.MOCK_AI === "1") return { ok: photos.map(() => true), error: "" };
+  if (!env.GEMINI_API_KEY) return { ok: photos.map(() => false), error: "GEMINI_API_KEY is not set" };
   const parts = [];
   photos.forEach((p, i) => {
     parts.push({ text: `Photo ${i + 1}:` });
@@ -60,20 +58,30 @@ export async function screenPhotos(env, photos) {
       "NOT OK means nudity or partial nudity, sexual content, violence, gore, drugs, hate symbols, offensive gestures or text, a photo where a person is the main subject, screenshots, documents or anything unrelated to home remodeling. " +
       'Reply only with JSON: {"ok":[true or false for each photo, in order]}',
   });
-  try {
-    const r = await fetch(url, {
-      method: "POST",
-      headers: { "x-goog-api-key": env.GEMINI_API_KEY, "content-type": "application/json" },
-      body: JSON.stringify({ contents: [{ role: "user", parts }], generationConfig: { responseMimeType: "application/json", temperature: 0 } }),
-    });
-    if (!r.ok) throw new Error(`screen ${r.status}: ${(await r.text()).slice(0, 300)}`);
-    const j = await r.json();
-    const text = j.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("") || "";
-    const ok = JSON.parse(text).ok;
-    if (!Array.isArray(ok) || ok.length !== photos.length) throw new Error("screen: bad answer " + text.slice(0, 200));
-    return ok.map((v) => v === true);
-  } catch (e) {
-    console.error("[photo screening failed]", e.message);
-    return photos.map(() => false);
+  // First the configured model, then Google's rolling aliases, so a renamed model never blocks reviews.
+  const models = [...new Set([env.SCREEN_MODEL, "gemini-flash-lite-latest", "gemini-flash-latest"].filter(Boolean))];
+  const errors = [];
+  for (const model of models) {
+    try {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+      const r = await fetch(url, {
+        method: "POST",
+        headers: { "x-goog-api-key": env.GEMINI_API_KEY, "content-type": "application/json" },
+        body: JSON.stringify({ contents: [{ role: "user", parts }], generationConfig: { responseMimeType: "application/json", temperature: 0 } }),
+      });
+      const bodyText = await r.text();
+      if (!r.ok) throw new Error(`HTTP ${r.status}: ${bodyText.slice(0, 200)}`);
+      const j = JSON.parse(bodyText);
+      const text = (j.candidates?.[0]?.content?.parts || []).map((p) => p.text || "").join("").trim();
+      const cleaned = text.replace(/^```(?:json)?\s*/i, "").replace(/```$/, "").trim();
+      const parsed = JSON.parse(cleaned);
+      const ok = Array.isArray(parsed) ? parsed : parsed.ok;
+      if (!Array.isArray(ok) || ok.length !== photos.length) throw new Error("unexpected answer: " + text.slice(0, 150));
+      return { ok: ok.map((v) => v === true || v === "true"), error: "" };
+    } catch (e) {
+      errors.push(`${model}: ${e.message}`);
+      console.error("[photo screening failed]", model, e.message);
+    }
   }
+  return { ok: photos.map(() => false), error: errors.join(" | ").slice(0, 600) };
 }

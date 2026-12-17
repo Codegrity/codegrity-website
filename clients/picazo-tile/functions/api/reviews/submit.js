@@ -29,7 +29,8 @@ export async function onRequestPost({ request, env, waitUntil }) {
   const claim = await env.DB.prepare("UPDATE review_invites SET used_at = ? WHERE token = ? AND used_at IS NULL").bind(now, inv.token).run();
   if (!claim.meta || claim.meta.changes !== 1) return json({ error: "invalid", message: "This review was already sent. Thank you!" }, 409);
 
-  const ok = await screenPhotos(env, photos);
+  const screen = await screenPhotos(env, photos);
+  const ok = screen.ok;
   const keys = [];
   for (let i = 0; i < photos.length; i++) {
     if (!ok[i]) continue;
@@ -45,7 +46,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
   ).bind(inv.token, now, name, city || null, rating, text, JSON.stringify(keys), flagged).run();
   const id = res.meta.last_row_id;
 
-  waitUntil(emailCleo(env, new URL(request.url).origin, { id, name, city, rating, text, photos, ok, flagged }));
+  waitUntil(emailCleo(env, new URL(request.url).origin, { id, name, city, rating, text, photos, ok, flagged, screenError: screen.error }));
   return json({ ok: true, googleReviewUrl: env.GOOGLE_REVIEW_URL || "" });
 }
 
@@ -62,6 +63,7 @@ async function emailCleo(env, origin, r) {
       <p style="margin:4px 0 12px"><b>${esc(r.name)}</b>${r.city ? `, ${esc(r.city)}` : ""}</p>
       <p style="margin:0 0 12px;white-space:pre-wrap;background:#f4f6fa;padding:12px;border-radius:8px">${esc(r.text)}</p>
       ${r.photos.length ? `<p style="margin:0 0 12px;color:#5b616e;font-size:14px">${r.photos.length} photo${r.photos.length > 1 ? "s" : ""} attached.${r.flagged ? ` ${r.flagged} held back by the automatic check and won't be shown.` : ""}</p>` : ""}
+      ${r.screenError ? `<p style="margin:0 0 12px;font-size:12px;color:#8a5a00;background:#fff4d6;padding:8px;border-radius:6px">Photo check couldn't run (for Codegrity): ${esc(r.screenError)}</p>` : ""}
       <p style="margin:0 0 6px">${btn(link("approve"), "Approve and show it", "#1f7bff")}</p>
       <p style="margin:12px 0 0;font-size:14px;color:#5b616e">Only remove a review if it's spam, has bad language or isn't about your work. Honest reviews, including lower ratings, need to stay up (FTC rules).</p>
       <p style="margin:6px 0 0">${btn(link("remove"), "Remove (spam or bad language)", "#6b7280")}</p>
