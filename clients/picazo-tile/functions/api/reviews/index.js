@@ -15,7 +15,7 @@ export async function onRequestGet({ env }) {
   }));
   const avg = reviews.length ? Math.round((reviews.reduce((s, r) => s + r.rating, 0) / reviews.length) * 10) / 10 : 0;
   return new Response(JSON.stringify({ count: reviews.length, average: avg, reviews }), {
-    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=60" },
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
   });
 }
 
