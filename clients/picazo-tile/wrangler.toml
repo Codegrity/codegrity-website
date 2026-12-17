@@ -13,8 +13,9 @@ GEMINI_MODEL = "gemini-nano-banana-2.1"
 DAILY_PER_PERSON = "3"
 MONTHLY_CAP = "300"
 # Who gets leads. LEAD_TO is Cleo; LEAD_BCC is Codegrity (to watch quality the first weeks).
-LEAD_TO = "REPLACE_WITH_CLEO_EMAIL"
-LEAD_BCC = "psojdei@codegrity.com"
+# While Cleo reviews the test site, leads go only to PJ. At launch: LEAD_TO = Cleo, LEAD_BCC = PJ.
+LEAD_TO = "psojdei@codegrity.com"
+LEAD_BCC = ""
 LEAD_FROM = "Picazo Tile & Stone Website <leads@picazotileandstone.com>"
 # Cheap model that screens review photos before Cleo sees them (supported to at least July 2027).
 SCREEN_MODEL = "gemini-3.5-flash-lite"
