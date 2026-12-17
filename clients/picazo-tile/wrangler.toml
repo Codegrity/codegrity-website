@@ -5,8 +5,8 @@ compatibility_date = "2026-11-01"
 pages_build_output_dir = "public"
 
 [vars]
-# Test mode: the designer returns the uploaded photo instead of calling Google. Set to "0" once GEMINI_API_KEY is added.
-MOCK_AI = "1"
+# Test mode ("1") returns the uploaded photo instead of calling Google. Off now that GEMINI_API_KEY is set.
+MOCK_AI = "0"
 # Image model for the bathroom designer. gemini-2.5-flash-image shuts down Mar 15, 2027, so don't use it.
 GEMINI_MODEL = "gemini-nano-banana-2.1"
 # Limits promised in the agreement: 3 designs per person per day, 300 per month for the whole site.
