@@ -110,3 +110,24 @@ Meta descriptions only, same claims, shorter:
 - Descriptions 166 to 167: integrations, how-we-use-ai, legacy-modernization, blog/taking-over. Marginal; fine to leave.
 - checkup title (68), local and work (63), services (62): accepted unless a clean shortening appears.
 - For PJ (content): service pages do not link to the related blog posts (each of the three newer posts has one in-page link, from /blog); no page body links to /checkup (header and footer only).
+
+## 2026-12-18 (scheduled run)
+
+### Scores
+- PageSpeed Insights API: unreachable again (WebFetch approval request timed out, nobody there). Still no official baseline. Live pages not fetched; deploy confirmed by Vercel status only.
+- Substitute: local Lighthouse 12, mobile, external requests blocked.
+  - / , /local , /checkup , /services : perf 98 (was 99), a11y 100, best practices 100, SEO 100 (all same as last run)
+  - No indexable page content changed since last run, so the 1-point perf move is noise.
+- First time Lighthouse was run beyond the four key pages (19 of 24 pages, not the other 5 blog posts). Only /contact was below 100 on accessibility (96).
+
+### Audit (24 indexable pages + 404)
+- Passed: unique titles/descriptions, one H1 each, no heading skips, canonicals, OG images, alt text, image width/height, internal links and anchors, JSON-LD parses, viewport, sitemap 24 URLs, robots.txt, no horizontal scroll at 1440 and 390.
+
+### Changed (commit 54debf4, Vercel deploy: success)
+1. contact: calendar container had an aria-label on a plain div (invalid); added role="region". Accessibility 96 -> 100 locally. No visual change.
+2. tools/build.py: ignores the top-level clients/ folder. Since clients/picazo-tile was added, the build stopped with "Pages not listed in tools/pages.json". clients/ is in .vercelignore, so it is not part of this site.
+
+### Deferred
+- Titles (checkup 68, local and work 63, services 62) and descriptions at 166 to 167 (integrations, how-we-use-ai, legacy-modernization, blog/taking-over): accepted, leave.
+- For PJ (content): the three newer posts are still linked in page bodies only from /blog; no page body links to /checkup (header and footer only).
+- For PJ (setup): PageSpeed needs googleapis.com allowed for this task's network, or a manual run.
