@@ -131,3 +131,23 @@ Meta descriptions only, same claims, shorter:
 - Titles (checkup 68, local and work 63, services 62) and descriptions at 166 to 167 (integrations, how-we-use-ai, legacy-modernization, blog/taking-over): accepted, leave.
 - For PJ (content): the three newer posts are still linked in page bodies only from /blog; no page body links to /checkup (header and footer only).
 - For PJ (setup): PageSpeed needs googleapis.com allowed for this task's network, or a manual run.
+
+## 2026-12-22 (scheduled run)
+
+### Scores
+- PageSpeed Insights API: unreachable again (WebFetch approval request withdrawn, nobody there). Still no official baseline.
+- Substitute: local Lighthouse 12, mobile, external requests blocked.
+  - / , /local , /checkup , /services : perf 98, a11y 100, best practices 100, SEO 100 (all identical to 2026-12-18)
+  - Remaining flags (text compression, cache TTL, render-blocking) come from the local python test server and blocked external fonts, not site code; Vercel serves compressed and cached.
+
+### Audit (24 indexable pages + 404)
+- No indexable page changed since the 2026-12-18 run (only this log was committed). Build reproduces with no diff.
+- Passed: unique titles, one H1 each, canonicals, OG images, alt text, image width/height, internal links resolve, JSON-LD parses, sitemap 24 URLs, robots.txt. 404 has no og:image (noindex, accepted).
+
+### Changed
+- Nothing. No issues worth a change.
+
+### Deferred
+- Same as 2026-12-18: long titles (checkup 68, local and work 63, services 62) and descriptions at 166 to 167 accepted.
+- For PJ (content): newer blog posts linked in page bodies only from /blog; no page body links to /checkup.
+- For PJ (setup): PageSpeed needs googleapis.com allowed for this task, or a manual run.
