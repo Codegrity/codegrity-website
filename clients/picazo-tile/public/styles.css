@@ -174,3 +174,12 @@ legend { font-size: .82rem; text-transform: uppercase; letter-spacing: .08em; co
 .rev .ph img { aspect-ratio: 1; object-fit: cover; border-radius: 8px; width: 100%; }
 .stars-big { color: #f5b301; letter-spacing: .06em; }
 @media (max-width: 820px) { .reviews { grid-template-columns: 1fr; } }
+
+/* services */
+.svcs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+.svc { border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem; background: #fff; }
+.svc ion-icon { font-size: 1.6rem; color: var(--volt); }
+.svc h3 { font-size: 1.05rem; margin: .45rem 0 .25rem; color: var(--brand); }
+.svc p { margin: 0; color: var(--muted); font-size: .92rem; }
+@media (max-width: 960px) { .svcs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .svcs { grid-template-columns: 1fr; } }
