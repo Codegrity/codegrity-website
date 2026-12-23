@@ -10,7 +10,7 @@ MOCK_AI = "0"
 # Image model for the bathroom designer. gemini-2.5-flash-image shuts down Mar 15, 2027, so don't use it.
 GEMINI_MODEL = "gemini-nano-banana-2.1"
 # Limits promised in the agreement: 3 designs per person per day, 300 per month for the whole site.
-DAILY_PER_PERSON = "10"  # review period; set back to "3" at launch (the agreement says 3)
+DAILY_PER_PERSON = "3"
 MONTHLY_CAP = "300"
 # Who gets leads. LEAD_TO is Cleo; LEAD_BCC is Codegrity (to watch quality the first weeks).
 LEAD_TO = "picazotilenstone24@gmail.com"
