@@ -151,3 +151,24 @@ Meta descriptions only, same claims, shorter:
 - Same as 2026-12-18: long titles (checkup 68, local and work 63, services 62) and descriptions at 166 to 167 accepted.
 - For PJ (content): newer blog posts linked in page bodies only from /blog; no page body links to /checkup.
 - For PJ (setup): PageSpeed needs googleapis.com allowed for this task, or a manual run.
+
+## 2026-12-25 (scheduled run)
+
+### Scores
+- PageSpeed Insights API: unreachable again (WebFetch approval request withdrawn, nobody there). Still no official baseline.
+- Substitute: local Lighthouse 12, mobile, external requests blocked.
+  - / , /local , /checkup , /services : perf 98, a11y 100, best practices 100, SEO 100 (identical to 2026-12-22)
+
+### Audit (24 indexable pages + 404)
+- Changes since last run: Picazo Tile & Stone added to home and /work (2026-12-23), visit links for client sites.
+- Found: work.html had a hand-edited meta/OG/Twitter description (221 chars) inside the generated seo region, out of sync with tools/pages.json; any build would have reverted it and dropped Picazo.
+- Everything else passed: unique titles/descriptions, one H1 each, no heading skips, canonicals, OG images, alt text, image width/height, internal links and anchors, JSON-LD parses, viewport, sitemap 24 URLs, robots.txt, no horizontal scroll on / and /work at 1440 and 390.
+
+### Changed (commit 811d6a8, Vercel deploy: success)
+1. /work description moved into tools/pages.json and shortened to 158 chars, keeping Picazo (AI bathroom designer), GoalLine Payments, Step and Rail. Gritfolio and DailyPrimeStore remain on the page, just not in the snippet. Sitemap lastmod for / and /work updated by the build.
+
+### Deferred
+- Same as before: long titles (checkup 68, local and work 63, services 62) and descriptions at 166 to 167 accepted.
+- For PJ (process): edit titles/descriptions in tools/pages.json, not in the HTML head, or the build overwrites them.
+- For PJ (content): newer blog posts linked in page bodies only from /blog; no page body links to /checkup.
+- For PJ (setup): PageSpeed needs googleapis.com allowed for this task, or a manual run.
