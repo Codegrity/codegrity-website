@@ -69,5 +69,5 @@ async function emailCleo(env, origin, r) {
       <p style="margin:6px 0 0">${btn(link("remove"), "Remove (spam or bad language)", "#6b7280")}</p>
     </div>`;
   const text = `New review: ${r.rating} stars from ${r.name}${r.city ? ", " + r.city : ""}\n\n${r.text}\n\nApprove: ${link("approve")}\nRemove (spam/bad language only): ${link("remove")}`;
-  return sendLead(env, { subject: `New ${r.rating}-star review from ${r.name}`, html, text, attachments });
+  return sendLead(env, { subject: `Action needed: approve ${r.name}'s ${r.rating}-star review`, html, text, attachments });
 }
