@@ -172,3 +172,23 @@ Meta descriptions only, same claims, shorter:
 - For PJ (process): edit titles/descriptions in tools/pages.json, not in the HTML head, or the build overwrites them.
 - For PJ (content): newer blog posts linked in page bodies only from /blog; no page body links to /checkup.
 - For PJ (setup): PageSpeed needs googleapis.com allowed for this task, or a manual run.
+
+## 2026-12-29 (scheduled run)
+
+### Scores
+- PageSpeed Insights API: failed again (client error from the API via WebFetch). Still no official baseline.
+- Substitute: local Lighthouse 12, mobile, external requests blocked.
+  - / , /local , /checkup , /services : perf 98, a11y 100, best practices 100, SEO 100 (identical to 2026-12-25)
+
+### Audit (24 indexable pages + 404)
+- Changes since last run: only noindex demo pages (/p/contractor-tools, /p/fox-den-construction), a clients/ email subject and a build script path. No indexable page changed; build reproduces with no diff.
+- New /p pages carry noindex, are covered by robots.txt Disallow: /p/, and are not in the sitemap.
+- Passed: unique titles and descriptions, one H1 each, canonicals, OG images, image alt and width/height, internal links resolve, JSON-LD parses, sitemap 24 URLs matching indexable pages, robots.txt.
+
+### Changed
+- Nothing. No issues worth a change.
+
+### Deferred
+- Same as before: long titles (checkup 68, local and work 63, services 62) and descriptions at 165 to 167 accepted.
+- For PJ (content): newer blog posts linked in page bodies only from /blog; no page body links to /checkup.
+- For PJ (setup): PageSpeed needs googleapis.com allowed for this task, or a manual run.
