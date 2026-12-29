@@ -1,7 +1,7 @@
 """Generates the gFour Marketing website concept pages into demos/gfour/."""
 import os, html
 
-OUT = "/home/claude/codegrity-website/demos/gfour"
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "demos", "gfour")
 PHONE = "(305) 856-8788"
 TEL = "+13058568788"
 ADDR1 = "2100 Ponce de Leon Blvd, Suite 1090"
