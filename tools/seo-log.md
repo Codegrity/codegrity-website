@@ -192,3 +192,9 @@ Meta descriptions only, same claims, shorter:
 - Same as before: long titles (checkup 68, local and work 63, services 62) and descriptions at 165 to 167 accepted.
 - For PJ (content): newer blog posts linked in page bodies only from /blog; no page body links to /checkup.
 - For PJ (setup): PageSpeed needs googleapis.com allowed for this task, or a manual run.
+
+### Follow-up 2026-12-29 (PJ approved all three suggestions)
+- Commit 83363ce: fractional-cto and integrations got a "Worth reading first" section linking the matching Dec 8 post; project-rescue's existing section now also links the production bugs post; /local links the Business Checkup in the "Free checkup" step; /services closer has one line linking /local and /checkup. Blurbs reuse the blog index wording.
+- Checked: build clean, header/footer present, no horizontal scroll at 1440 and 390, local Lighthouse a11y and SEO 100 on all five pages.
+- PageSpeed access is a setting only PJ can change (allow googleapis.com in network settings); not done by this run.
+- Done, do not re-suggest: blog posts linked from service pages; in-body /checkup links.
