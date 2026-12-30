@@ -20,7 +20,7 @@
       *, *::before, *::after { box-sizing: border-box; }
       html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
       body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Montserrat", system-ui, sans-serif; line-height: 1.6; overflow-x: hidden; }
-      img { max-width: 100%; display: block; }
+      img { max-width: 100%; height: auto; display: block; }
       h1, h2, h3 { line-height: 1.12; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
       p { margin: 0; }
       a { color: var(--fox2); }
@@ -38,7 +38,7 @@
 
       header.top { position: sticky; top: 0; z-index: 20; background: rgba(18,16,14,.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
       .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 10px; padding-bottom: 10px; }
-      .top img { height: 52px; width: auto; }
+      .top img { height: 52px; width: auto; max-width: none; }
       .top nav { display: flex; align-items: center; gap: 22px; }
       .top nav a.link { color: var(--muted); text-decoration: none; font-weight: 600; font-size: .92rem; }
       .top nav a.link:hover { color: var(--ink); }
@@ -56,8 +56,9 @@
       .hero .trust { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 28px; color: var(--muted); font-size: .9rem; font-weight: 500; }
       .hero .trust span { display: inline-flex; align-items: center; gap: 7px; }
       .hero .trust ion-icon { color: var(--fox2); font-size: 1.1rem; }
-      .hero-logo { background: linear-gradient(160deg, #1d1915, #141210); border: 1px solid var(--line); border-radius: 22px; padding: clamp(22px, 4vw, 40px); box-shadow: 0 30px 60px -30px rgba(0,0,0,.7); }
-      @media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; } .hero-logo { order: -1; max-width: 420px; } }
+      .hero-logo img { width: 92%; max-width: 460px; }
+      .hero-logo { display: grid; place-items: center; aspect-ratio: 4 / 3; background: linear-gradient(160deg, #1d1915, #141210); border: 1px solid var(--line); border-radius: 22px; padding: clamp(22px, 4vw, 40px); box-shadow: 0 30px 60px -30px rgba(0,0,0,.7); }
+      @media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; } .hero-logo { order: -1; max-width: 420px; aspect-ratio: auto; } }
 
       section { padding: clamp(56px, 8vw, 96px) 0; }
       section.alt { background: var(--panel); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -141,7 +142,7 @@
 
       footer { border-top: 1px solid var(--line); padding: 36px 0; color: var(--muted); font-size: .88rem; }
       footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; align-items: center; }
-      footer img { height: 56px; width: auto; }
+      footer img { height: 56px; width: auto; max-width: none; }
       footer a { color: var(--muted); }
     </style>
   </head>
@@ -150,7 +151,7 @@
 
     <header class="top">
       <div class="wrap">
-        <a href="#top" aria-label="Fox Den Construction home"><img src="/demos/p/fox-den-construction/logo.webp" alt="Fox Den Construction" width="640" height="343" /></a>
+        <a href="#top" aria-label="Fox Den Construction home"><img src="/demos/p/fox-den-construction/logo.webp" alt="Fox Den Construction" width="800" height="427" /></a>
         <nav>
           <a class="link" href="#services">Services</a>
           <a class="link" href="#designer">Design your room</a>
@@ -178,7 +179,7 @@
               <span><ion-icon name="chatbubbles-outline"></ion-icon>Most of our work comes from referrals</span>
             </div>
           </div>
-          <div class="hero-logo"><img src="/demos/p/fox-den-construction/logo.webp" alt="" width="640" height="343" /></div>
+          <div class="hero-logo"><img src="/demos/p/fox-den-construction/logo.webp" alt="" width="800" height="427" /></div>
         </div>
       </section>
 
@@ -313,7 +314,7 @@
 
     <footer>
       <div class="wrap">
-        <img src="/demos/p/fox-den-construction/logo.webp" alt="Fox Den Construction" width="640" height="343" loading="lazy" />
+        <img src="/demos/p/fox-den-construction/logo.webp" alt="Fox Den Construction" width="800" height="427" loading="lazy" />
         <div>Fox Den Construction · Rogersville, MO · <a href="tel:+14179429976">417-942-9976</a></div>
         <div>Website by <a href="https://www.codegrity.com/" target="_blank" rel="noopener">Codegrity</a></div>
       </div>
