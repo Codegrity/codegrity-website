@@ -172,6 +172,24 @@ legend { font-size: .82rem; text-transform: uppercase; letter-spacing: .08em; co
 .rev .who span { font-weight: 500; color: var(--muted); }
 .rev .ph { display: grid; grid-template-columns: repeat(3, 1fr); gap: .35rem; }
 .rev .ph img { aspect-ratio: 1; object-fit: cover; border-radius: 8px; width: 100%; }
+.rev .ph-btn { position: relative; display: block; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 8px; overflow: hidden; }
+.rev .ph-btn:focus-visible { outline: 3px solid var(--volt); outline-offset: 2px; }
+.rev .ph-btn img { transition: transform .2s ease; }
+.rev .ph-btn:hover img { transform: scale(1.04); }
+.rev .ph-btn .more { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(7,22,52,.6); color: #fff; font-weight: 800; font-size: 1.15rem; }
+html.lb-open, html.lb-open body { overflow: hidden; }
+.lb { position: fixed; inset: 0; z-index: 1000; background: rgba(5,12,28,.94); display: flex; align-items: center; justify-content: center; padding: 3.5rem .75rem; }
+.lb[hidden] { display: none; }
+.lb figure { margin: 0; max-width: 100%; max-height: 100%; display: flex; flex-direction: column; align-items: center; gap: .6rem; }
+.lb img { max-width: min(1100px, 100%); max-height: calc(100vh - 8rem); max-height: calc(100dvh - 8rem); object-fit: contain; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+.lb figcaption { color: #e8ecf4; font-size: .92rem; font-weight: 600; text-align: center; }
+.lb button { position: absolute; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 0; background: rgba(255,255,255,.14); color: #fff; font-size: 1.6rem; cursor: pointer; }
+.lb button:hover { background: rgba(255,255,255,.26); }
+.lb button[hidden] { display: none; }
+.lb .lb-x { top: .8rem; right: .8rem; }
+.lb .lb-prev { left: .8rem; top: 50%; transform: translateY(-50%); }
+.lb .lb-next { right: .8rem; top: 50%; transform: translateY(-50%); }
+@media (max-width: 600px) { .lb .lb-prev, .lb .lb-next { top: auto; bottom: .8rem; transform: none; } .lb .lb-prev { left: calc(50% - 56px); } .lb .lb-next { right: calc(50% - 56px); } }
 .stars-big { color: #f5b301; letter-spacing: .06em; }
 @media (max-width: 820px) { .reviews { grid-template-columns: 1fr; } }
 

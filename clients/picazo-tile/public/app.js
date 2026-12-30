@@ -165,11 +165,52 @@
     function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
     function stars(n) { return "\u2605\u2605\u2605\u2605\u2605".slice(0, n) + "\u2606\u2606\u2606\u2606\u2606".slice(0, 5 - n); }
     $("revSummary").innerHTML = '<span class="stars-big">' + stars(Math.round(j.average)) + "</span> " + j.average.toFixed(1) + " from " + j.count + " customer" + (j.count > 1 ? "s" : "");
-    $("revList").innerHTML = j.reviews.map(function (r) {
+    $("revList").innerHTML = j.reviews.map(function (r, idx) {
       return '<article class="rev"><div class="st" aria-label="' + r.rating + ' out of 5 stars">' + stars(r.rating) + "</div><p>" + esc(r.body) + "</p>" +
-        (r.photos.length ? '<div class="ph">' + r.photos.slice(0, 3).map(function (u) { return '<img src="' + esc(u) + '" alt="Project photo from ' + esc(r.name) + '" loading="lazy" />'; }).join("") + "</div>" : "") +
+        (r.photos.length ? '<div class="ph">' + r.photos.slice(0, 3).map(function (u, k) {
+          var more = (k === 2 && r.photos.length > 3) ? '<span class="more">+' + (r.photos.length - 3) + "</span>" : "";
+          return '<button type="button" class="ph-btn" data-rev="' + idx + '" data-i="' + k + '" aria-label="View photo ' + (k + 1) + " of " + r.photos.length + " from " + esc(r.name) + '"><img src="' + esc(u) + '" alt="Project photo from ' + esc(r.name) + '" loading="lazy" />' + more + "</button>";
+        }).join("") + "</div>" : "") +
         '<div class="who">' + esc(r.name) + (r.city ? " <span>&middot; " + esc(r.city) + "</span>" : "") + "</div></article>";
     }).join("");
     $("reviews").hidden = false;
+
+    /* Tap a review photo to see it full size, and swipe or use arrows through that review's photos. */
+    var lb = document.createElement("div"); lb.className = "lb"; lb.hidden = true;
+    lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", "Review photo");
+    lb.innerHTML = '<button type="button" class="lb-x" aria-label="Close"><ion-icon name="close"></ion-icon></button>' +
+      '<button type="button" class="lb-nav lb-prev" aria-label="Previous photo"><ion-icon name="chevron-back"></ion-icon></button>' +
+      '<figure><img alt="" /><figcaption></figcaption></figure>' +
+      '<button type="button" class="lb-nav lb-next" aria-label="Next photo"><ion-icon name="chevron-forward"></ion-icon></button>';
+    document.body.appendChild(lb);
+    var lbImg = lb.querySelector("img"), lbCap = lb.querySelector("figcaption"), cur = null, at = 0, opener = null;
+    function paint() {
+      var r = j.reviews[cur];
+      lbImg.src = r.photos[at]; lbImg.alt = "Project photo from " + r.name;
+      lbCap.textContent = r.name + (r.photos.length > 1 ? "  \u00b7  " + (at + 1) + " of " + r.photos.length : "");
+      var multi = r.photos.length > 1;
+      lb.querySelector(".lb-prev").hidden = !multi; lb.querySelector(".lb-next").hidden = !multi;
+    }
+    function open(rev, i, btn) { cur = rev; at = i; opener = btn; paint(); lb.hidden = false; document.documentElement.classList.add("lb-open"); lb.querySelector(".lb-x").focus(); }
+    function close() { lb.hidden = true; document.documentElement.classList.remove("lb-open"); if (opener) opener.focus(); }
+    function step(d) { var n = j.reviews[cur].photos.length; at = (at + d + n) % n; paint(); }
+    $("revList").addEventListener("click", function (e) {
+      var b = e.target.closest(".ph-btn"); if (!b) return;
+      open(+b.getAttribute("data-rev"), +b.getAttribute("data-i"), b);
+    });
+    lb.querySelector(".lb-x").addEventListener("click", close);
+    lb.querySelector(".lb-prev").addEventListener("click", function (e) { e.stopPropagation(); step(-1); });
+    lb.querySelector(".lb-next").addEventListener("click", function (e) { e.stopPropagation(); step(1); });
+    lb.addEventListener("click", function (e) { if (e.target === lb || e.target.tagName === "FIGURE") close(); });
+    document.addEventListener("keydown", function (e) {
+      if (lb.hidden) return;
+      if (e.key === "Escape") close(); else if (e.key === "ArrowLeft") step(-1); else if (e.key === "ArrowRight") step(1);
+    });
+    var sx = null;
+    lb.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener("touchend", function (e) {
+      if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; sx = null;
+      if (Math.abs(dx) > 40 && j.reviews[cur].photos.length > 1) step(dx < 0 ? 1 : -1);
+    });
   }).catch(function () {});
 })();
