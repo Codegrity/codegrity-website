@@ -4,3 +4,7 @@
   Permissions-Policy: camera=(self), geolocation=(), microphone=()
 /img/*
   Cache-Control: public, max-age=2592000
+/app.js
+  Cache-Control: no-cache
+/styles.css
+  Cache-Control: no-cache
