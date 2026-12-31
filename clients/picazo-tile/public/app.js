@@ -146,7 +146,7 @@
     estBtn.disabled = true; estMsg.className = "msg"; estMsg.textContent = "Sending...";
     var files = Array.prototype.slice.call(estPhotos.files || [], 0, 3);
     Promise.all(files.map(function (f) { return shrink(f, 1600, 0.82).catch(function () { return null; }); })).then(function (photos) {
-      return post("/api/estimate", { name: name, phone: phone, message: est.message.value, website: est.website.value, photos: photos.filter(Boolean), turnstile: tsToken("tsEstimate") });
+      return post("/api/estimate", { name: name, phone: phone, project: (est.querySelector("input[name=project]:checked") || {}).value || "", timing: (est.querySelector("input[name=timing]:checked") || {}).value || "", message: est.message.value, website: est.website.value, photos: photos.filter(Boolean), turnstile: tsToken("tsEstimate") });
     }).then(function (j) {
       estBtn.disabled = false; tsReset("tsEstimate");
       if (j.ok) {

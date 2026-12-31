@@ -16,7 +16,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Saira:wght@600;700;800&display=swap" />
-    <link rel="stylesheet" href="/styles.css?v=20261231" />
+    <link rel="stylesheet" href="/styles.css?v=20261231b" />
     <link rel="preload" as="image" href="/img/hero-marble-shower.webp" type="image/webp" />
     <script type="application/ld+json">
       {
@@ -44,6 +44,7 @@
         ]
       }
     </script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What areas do you serve?", "acceptedAnswer": {"@type": "Answer", "text": "Fort Worth, Watauga, North Richland Hills, Hurst, Haslet, Southlake, Colleyville, Grapevine and nearby towns. Not sure if you're in range? Call or text (817) 317-1913."}}, {"@type": "Question", "name": "Are estimates free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Call or text, or send the form below with a few photos of your space and Cleo will get back to you."}}, {"@type": "Question", "name": "Can I see my new bathroom before you start?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Use Design My Bathroom above: upload a photo of your bathroom, pick your finishes, and see a picture of how it could look."}}, {"@type": "Question", "name": "Do you handle electrical and plumbing?", "acceptedAnswer": {"@type": "Answer", "text": "Tile and stone is our specialty. Electrical and plumbing work is done by licensed partners we work with."}}, {"@type": "Question", "name": "Who does the work?", "acceptedAnswer": {"@type": "Answer", "text": "Cleo Picazo and his crew. We're a family-run business, and Cleo is involved in every job."}}, {"@type": "Question", "name": "What kinds of tile do you install?", "acceptedAnswer": {"@type": "Answer", "text": "Porcelain, ceramic, natural stone, travertine and slate, for showers, floors, backsplashes, fireplaces and pool tile."}}, {"@type": "Question", "name": "Do you do more than tile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We also do sheetrock and insulation, tape and bedding, interior painting, and repairs around the house."}}, {"@type": "Question", "name": "What are your hours?", "acceptedAnswer": {"@type": "Answer", "text": "Monday to Friday, 9 AM to 5 PM. Saturdays by appointment."}}]}</script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -185,6 +186,13 @@
         </div>
       </section>
 
+      <section class="block" id="faq">
+        <div class="inner">
+          <h2>Common questions</h2>
+          <div class="faq"><details class="qa"><summary>What areas do you serve?<ion-icon name="chevron-down" aria-hidden="true"></ion-icon></summary><p>Fort Worth, Watauga, North Richland Hills, Hurst, Haslet, Southlake, Colleyville, Grapevine and nearby towns. Not sure if you&#x27;re in range? Call or text (817) 317-1913.</p></details><details class="qa"><summary>Are estimates free?<ion-icon name="chevron-down" aria-hidden="true"></ion-icon></summary><p>Yes. Call or text, or send the form below with a few photos of your space and Cleo will get back to you.</p></details><details class="qa"><summary>Can I see my new bathroom before you start?<ion-icon name="chevron-down" aria-hidden="true"></ion-icon></summary><p>Yes. Use Design My Bathroom above: upload a photo of your bathroom, pick your finishes, and see a picture of how it could look.</p></details><details class="qa"><summary>Do you handle electrical and plumbing?<ion-icon name="chevron-down" aria-hidden="true"></ion-icon></summary><p>Tile and stone is our specialty. Electrical and plumbing work is done by licensed partners we work with.</p></details><details class="qa"><summary>Who does the work?<ion-icon name="chevron-down" aria-hidden="true"></ion-icon></summary><p>Cleo Picazo and his crew. We&#x27;re a family-run business, and Cleo is involved in every job.</p></details><details class="qa"><summary>What kinds of tile do you install?<ion-icon name="chevron-down" aria-hidden="true"></ion-icon></summary><p>Porcelain, ceramic, natural stone, travertine and slate, for showers, floors, backsplashes, fireplaces and pool tile.</p></details><details class="qa"><summary>Do you do more than tile?<ion-icon name="chevron-down" aria-hidden="true"></ion-icon></summary><p>Yes. We also do sheetrock and insulation, tape and bedding, interior painting, and repairs around the house.</p></details><details class="qa"><summary>What are your hours?<ion-icon name="chevron-down" aria-hidden="true"></ion-icon></summary><p>Monday to Friday, 9 AM to 5 PM. Saturdays by appointment.</p></details></div>
+        </div>
+      </section>
+
       <section class="block" id="estimate">
         <div class="inner quote-grid">
           <div>
@@ -196,7 +204,9 @@
           <form class="qform" id="estimateForm" novalidate>
             <label>Your name<input type="text" name="name" autocomplete="name" required /></label>
             <label>Phone number<input type="tel" name="phone" autocomplete="tel" inputmode="tel" required /></label>
-            <label>What are you looking to do?<textarea name="message" placeholder="Shower, full bathroom, floors, backsplash..."></textarea></label>
+            <fieldset class="picks"><legend>What are you working on?</legend><div><label class="pick"><input type="radio" name="project" value="Shower" /><span>Shower</span></label><label class="pick"><input type="radio" name="project" value="Full bathroom" /><span>Full bathroom</span></label><label class="pick"><input type="radio" name="project" value="Floors" /><span>Floors</span></label><label class="pick"><input type="radio" name="project" value="Backsplash" /><span>Backsplash</span></label><label class="pick"><input type="radio" name="project" value="Something else" /><span>Something else</span></label></div></fieldset>
+            <fieldset class="picks"><legend>How soon?</legend><div><label class="pick"><input type="radio" name="timing" value="As soon as possible" /><span>As soon as possible</span></label><label class="pick"><input type="radio" name="timing" value="In the next 1 to 3 months" /><span>In the next 1 to 3 months</span></label><label class="pick"><input type="radio" name="timing" value="Just planning" /><span>Just planning</span></label></div></fieldset>
+            <label><span>Anything else? <span class="opt">(optional)</span></span><textarea name="message" placeholder="Size of the space, what you have in mind, questions for Cleo..."></textarea></label>
             <label class="up"><ion-icon name="camera-outline" aria-hidden="true"></ion-icon><span id="estPhotosTxt">Add photos of your space (optional, up to 3)</span><input type="file" accept="image/*" multiple id="estPhotos" /></label>
             <label class="hp" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
             <div class="ts" id="tsEstimate"></div>
@@ -235,7 +245,7 @@
       </div>
     </footer>
 
-    <script src="/app.js?v=20261230" defer></script>
+    <script src="/app.js?v=20261231" defer></script>
     <script type="module" src="https://cdn.jsdelivr.net/npm/ionicons@8.1.0/dist/ionicons/ionicons.esm.js"></script>
   </body>
 </html>
