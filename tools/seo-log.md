@@ -198,3 +198,22 @@ Meta descriptions only, same claims, shorter:
 - Checked: build clean, header/footer present, no horizontal scroll at 1440 and 390, local Lighthouse a11y and SEO 100 on all five pages.
 - PageSpeed access is a setting only PJ can change (allow googleapis.com in network settings); not done by this run.
 - Done, do not re-suggest: blog posts linked from service pages; in-body /checkup links.
+
+## 2027-01-01 (scheduled run)
+
+### Scores
+- PageSpeed Insights API: unreachable again (WebFetch approval request withdrawn, nobody there). Still no official baseline.
+- Substitute: local Lighthouse 12, mobile, external requests blocked (jsdelivr must be blocked too, or Ionicons logs a console error and best practices shows 96).
+  - / , /local , /checkup , /services : perf 98, a11y 100, best practices 100, SEO 100 (identical to 2026-12-29)
+
+### Audit (24 indexable pages + 404)
+- Changes since last run: only clients/picazo-tile and noindex demo pages (/p/fox-den-construction updated, /p/hawkins-roofing added then removed). No indexable page content changed.
+- Passed: unique titles and descriptions, one H1 each, canonicals, OG images, image alt and width/height, internal links resolve, JSON-LD parses, sitemap 24 URLs matching indexable pages, robots.txt, no horizontal scroll at 1440 and 390.
+- Found: footer copyright still read 2026 on every page (build.py uses the current year, so a rebuild fixes it).
+
+### Changed (commit a657801, Vercel deploy: success)
+1. Rebuilt all pages so the footer reads "(c) 2027 Codegrity LLC". Side effect: every sitemap lastmod is now 2027-01-01 (lastmod comes from the git date). Expected, one-time each January.
+
+### Deferred
+- Same as before: long titles (checkup 68, local and work 63, services 62) and descriptions at 165 to 167 accepted.
+- For PJ (setup): PageSpeed needs googleapis.com allowed for this task, or a manual run.
